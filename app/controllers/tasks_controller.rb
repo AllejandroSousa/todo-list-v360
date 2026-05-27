@@ -12,7 +12,7 @@ class TasksController < ApplicationController
       end
     else
       respond_to do |format|
-        format.turbo_stream { render turbo_stream: turbo_stream.replace('new_task_form', partial: 'tasks/form', locals: { task: @task }) }
+        format.turbo_stream { render turbo_stream: turbo_stream.update('new_task_form', partial: 'tasks/form', locals: { task: @task }) }
         format.html { redirect_back fallback_location: authenticated_root_path, alert: 'Error creating task.' }
       end
     end
