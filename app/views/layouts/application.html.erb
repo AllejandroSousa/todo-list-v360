@@ -23,13 +23,34 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="text-gray-900 antialiased font-sans" data-controller="modal">
+  <body class="text-gray-900 antialiased font-sans bg-white md:bg-[#fcfaf8]" data-controller="modal sidebar">
     <% if user_signed_in? %>
-      <div class="flex h-screen overflow-hidden bg-[#fcfaf8]">
+      <!-- Mobile Top Bar -->
+      <div class="md:hidden flex items-center justify-between bg-[#dc4c3e] px-4 py-3 text-white sticky top-0 z-20">
+        <button data-action="sidebar#open" class="focus:outline-none">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+        <span class="font-bold text-lg">Todo List V360</span>
+        <div class="w-6"></div> <!-- spacer for centering -->
+      </div>
+
+      <div class="flex h-[calc(100vh-52px)] md:h-screen overflow-hidden bg-[#fcfaf8]">
+        
+        <!-- Mobile Sidebar Overlay -->
+        <div data-sidebar-target="overlay" data-action="click->sidebar#close" class="fixed inset-0 bg-black/50 z-30 hidden md:hidden transition-opacity"></div>
+
         <!-- Sidebar -->
-        <aside class="w-[280px] flex-shrink-0 bg-[#fcfaf8] flex flex-col px-3 py-4">
+        <aside data-sidebar-target="menu" class="fixed inset-y-0 left-0 z-40 w-[280px] flex-shrink-0 bg-[#fcfaf8] flex flex-col px-3 py-4 transition-transform duration-300 ease-in-out -translate-x-full md:relative md:translate-x-0 md:flex border-r border-gray-200 md:border-transparent">
+          
+          <!-- Mobile Close Button -->
+          <div class="md:hidden flex justify-end mb-2">
+            <button data-action="sidebar#close" class="p-2 text-gray-500 hover:text-gray-800">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+          </div>
+
           <!-- User Profile Area -->
-          <div class="flex items-center space-x-3 px-2 mb-6 cursor-pointer hover:bg-gray-100 p-2 rounded-lg">
+          <div class="flex items-center space-x-3 px-2 mb-6 cursor-pointer hover:bg-gray-100 p-2 rounded-lg mt-2 md:mt-0">
             <div class="w-8 h-8 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-bold text-sm">
               <%= current_user.email.first.upcase %>
             </div>
@@ -61,7 +82,9 @@
           <div class="mt-8">
             <div class="flex items-center justify-between px-2 mb-2 group cursor-pointer">
               <span class="text-xs font-semibold text-gray-500 hover:text-gray-900">My Projects</span>
-              <svg class="w-4 h-4 text-gray-400 opacity-0 group-hover:opacity-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+              <button class="text-gray-400 hover:text-gray-600 focus:outline-none">
+                <svg class="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+              </button>
             </div>
             <ul class="space-y-1">
               <% current_user.projects.each do |project| %>
@@ -81,16 +104,16 @@
         </aside>
 
         <!-- Main Content -->
-        <main class="flex-1 bg-white overflow-y-auto sm:rounded-tl-2xl sm:border-t sm:border-l border-gray-200 mt-12 sm:mt-2 mr-2 shadow-[0_0_15px_rgba(0,0,0,0.02)]">
-          <div class="max-w-3xl mx-auto px-8 py-12">
+        <main class="flex-1 bg-white overflow-y-auto md:rounded-tl-2xl md:border-t md:border-l border-gray-200 mt-0 md:mt-2 md:mr-2 shadow-[0_0_15px_rgba(0,0,0,0.02)] relative">
+          <div class="max-w-4xl mx-auto px-4 sm:px-8 py-8 md:py-14">
             <%= yield %>
           </div>
         </main>
       </div>
 
       <!-- Global Add Task Modal -->
-      <div data-modal-target="container" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm transition-opacity">
-        <div class="bg-white rounded-xl shadow-2xl w-full max-w-lg mx-4 transform transition-all p-4">
+      <div data-modal-target="container" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm transition-opacity p-4">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-lg transform transition-all p-4 md:p-6 relative">
           <div class="flex justify-between items-center mb-4 pb-2 border-b border-gray-100">
             <h3 class="text-lg font-bold text-gray-900">Add new task</h3>
             <button data-action="modal#close" class="text-gray-400 hover:text-gray-600 transition-colors">
@@ -114,7 +137,9 @@
         </div>
       </div>
     <% else %>
-      <%= yield %>
+      <div class="flex items-center justify-center min-h-screen bg-gray-50">
+        <%= yield %>
+      </div>
     <% end %>
   </body>
 </html>
