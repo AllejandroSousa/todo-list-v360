@@ -9,9 +9,9 @@ class UpcomingController < ApplicationController
     @days = (@start_date..@end_date).to_a
     
     # Fetch tasks
-    tasks = current_user.tasks.where(due_date: @start_date..@end_date).order(:due_date)
+    tasks = current_user.tasks.where(due_date: @start_date.beginning_of_day..@end_date.end_of_day).order(:due_date)
     
     # Group tasks by their due_date
-    @tasks_by_date = tasks.group_by(&:due_date)
+    @tasks_by_date = tasks.group_by { |task| task.due_date.to_date }
   end
 end
