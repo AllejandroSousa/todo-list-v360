@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["container"]
+  static targets = ["container", "projectContainer"]
 
   open(event) {
     if (event) event.preventDefault()
@@ -16,6 +16,22 @@ export default class extends Controller {
   closeOnSuccess(event) {
     if (event.detail.success) {
       this.close()
+    }
+  }
+
+  openProject(event) {
+    if (event) event.preventDefault()
+    this.projectContainerTarget.classList.remove("hidden")
+  }
+
+  closeProject(event) {
+    if (event) event.preventDefault()
+    this.projectContainerTarget.classList.add("hidden")
+  }
+
+  closeProjectOnSuccess(event) {
+    if (event.detail.success) {
+      this.closeProject()
     }
   }
 }

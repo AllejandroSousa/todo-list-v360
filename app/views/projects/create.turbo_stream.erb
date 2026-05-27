@@ -1,0 +1,2 @@
+<%= turbo_stream.append "projects_list", partial: "projects/project", locals: { project: @project } %>
+<%= turbo_stream.update "global_new_project_form", partial: "projects/form", locals: { project: Project.new } %>

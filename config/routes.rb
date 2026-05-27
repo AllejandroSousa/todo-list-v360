@@ -5,9 +5,9 @@ Rails.application.routes.draw do
     root "dashboard#inbox", as: :authenticated_root
     get "inbox", to: "dashboard#inbox"
     get "today", to: "dashboard#today"
+    resources :tasks, only: [:create, :update, :destroy]
+    resources :projects, only: [:show, :create, :update, :destroy]
   end
-
-  resources :tasks, only: [:create, :update, :destroy]
 
   unauthenticated do
     root "devise/sessions#new", as: :unauthenticated_root
