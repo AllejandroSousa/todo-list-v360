@@ -5,5 +5,6 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
 
   has_many :projects, dependent: :destroy
+  has_many :labels, dependent: :destroy
   has_many :tasks, dependent: :destroy
 end

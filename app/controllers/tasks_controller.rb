@@ -42,6 +42,6 @@ class TasksController < ApplicationController
   end
 
   def task_params
-    params.require(:task).permit(:content, :description, :due_date, :project_id, :completed_at)
+    params.require(:task).permit(:content, :description, :due_date, :priority, :project_id, :completed_at, label_ids: [])
   end
 end
