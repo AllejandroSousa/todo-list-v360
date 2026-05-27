@@ -1,43 +1,83 @@
-<div class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
-  <div class="max-w-md w-full space-y-8 bg-white p-8 rounded-xl shadow-sm border border-gray-100">
-    <div>
-      <h2 class="mt-2 text-center text-3xl font-extrabold text-gray-900">
-        Entrar
-      </h2>
-      <p class="mt-2 text-center text-sm text-gray-600">
-        Acesse sua conta para gerenciar suas tarefas.
-      </p>
+<div class="min-h-screen flex bg-white font-sans text-[#25221E]">
+  <!-- Left Side: Form -->
+  <div class="w-full lg:w-1/2 flex flex-col justify-center px-8 md:px-16 lg:px-24 xl:px-32 relative">
+    
+    <!-- Logo -->
+    <div class="absolute top-8 left-8 md:top-12 md:left-12 flex items-center space-x-2">
+      <div class="w-8 h-8 rounded-lg bg-[#E34432] flex items-center justify-center">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+      </div>
+      <%= link_to "todo list v360", unauthenticated_root_path, class: "text-xl font-bold tracking-tight text-[#E34432]" %>
     </div>
 
-    <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "mt-8 space-y-6" }) do |f| %>
-      <div class="rounded-md shadow-sm space-y-4">
-        <div>
-          <%= f.label :email, class: "block text-sm font-medium text-gray-700" %>
-          <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-red-500 focus:border-red-500 focus:z-10 sm:text-sm mt-1" %>
-        </div>
+    <div class="max-w-md w-full mx-auto mt-20 lg:mt-0">
+      <h2 class="text-3xl font-bold tracking-tight mb-2">Log in</h2>
+      <p class="text-gray-500 mb-8">Welcome back! Please enter your details.</p>
 
-        <div>
-          <%= f.label :password, "Senha", class: "block text-sm font-medium text-gray-700" %>
-          <%= f.password_field :password, autocomplete: "current-password", class: "appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-red-500 focus:border-red-500 focus:z-10 sm:text-sm mt-1" %>
-        </div>
-      </div>
-
-      <% if devise_mapping.rememberable? %>
-        <div class="flex items-center justify-between">
-          <div class="flex items-center">
-            <%= f.check_box :remember_me, class: "h-4 w-4 text-red-600 focus:ring-red-500 border-gray-300 rounded" %>
-            <%= f.label :remember_me, "Lembrar de mim", class: "ml-2 block text-sm text-gray-900" %>
+      <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "space-y-5" }) do |f| %>
+        
+        <!-- Flash Messages for Auth -->
+        <% flash.each do |key, message| %>
+          <div class="p-4 mb-4 text-sm rounded-lg <%= key == 'alert' ? 'bg-red-50 text-red-800' : 'bg-green-50 text-green-800' %>">
+            <%= message %>
           </div>
+        <% end %>
+
+        <div>
+          <%= f.label :email, class: "block text-sm font-semibold mb-1" %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", placeholder: "Enter your email", class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#E34432]/20 focus:border-[#E34432] transition-colors" %>
+        </div>
+
+        <div>
+          <%= f.label :password, class: "block text-sm font-semibold mb-1" %>
+          <%= f.password_field :password, autocomplete: "current-password", placeholder: "••••••••", class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#E34432]/20 focus:border-[#E34432] transition-colors" %>
+        </div>
+
+        <div class="flex items-center justify-between pt-1">
+          <% if devise_mapping.rememberable? %>
+            <div class="flex items-center">
+              <%= f.check_box :remember_me, class: "w-4 h-4 rounded border-gray-300 text-[#E34432] focus:ring-[#E34432]" %>
+              <%= f.label :remember_me, class: "ml-2 text-sm text-gray-600 font-medium" %>
+            </div>
+          <% end %>
+          
+          <%- if devise_mapping.recoverable? && controller_name != 'passwords' && controller_name != 'registrations' %>
+            <%= link_to "Forgot password?", new_password_path(resource_name), class: "text-sm font-semibold text-[#E34432] hover:text-[#c53727] transition-colors" %>
+          <% end %>
+        </div>
+
+        <div class="pt-2">
+          <%= f.submit "Log in", class: "w-full bg-[#E34432] hover:bg-[#c53727] text-white font-semibold rounded-xl px-4 py-3 transition-colors shadow-lg shadow-red-500/20 cursor-pointer" %>
         </div>
       <% end %>
 
-      <div>
-        <%= f.submit "Entrar", class: "group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 cursor-pointer" %>
+      <div class="mt-8 text-center text-sm text-gray-600 font-medium">
+        Don't have an account? 
+        <%= link_to "Sign up", new_registration_path(resource_name), class: "text-[#E34432] font-semibold hover:text-[#c53727] transition-colors" %>
       </div>
-    <% end %>
+    </div>
+  </div>
 
-    <div class="mt-6 text-center text-sm">
-      <%= render "devise/shared/links" %>
+  <!-- Right Side: Graphic/Image -->
+  <div class="hidden lg:flex w-1/2 bg-[#FCFAF8] p-12 items-center justify-center relative overflow-hidden">
+    <!-- Abstract Shapes Background -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-red-100 opacity-50 blur-3xl"></div>
+    <div class="absolute bottom-12 left-12 w-64 h-64 rounded-full bg-orange-100 opacity-50 blur-3xl"></div>
+    
+    <div class="max-w-md z-10 relative">
+      <div class="text-6xl text-[#E34432] font-serif mb-6 opacity-30">"</div>
+      <h3 class="text-2xl md:text-3xl font-bold leading-tight mb-6">
+        Todo List V360 gives me the clarity I need to focus on what actually matters. It's a game changer.
+      </h3>
+      <div class="flex items-center space-x-4">
+        <div class="w-12 h-12 rounded-full bg-gray-200 overflow-hidden">
+          <%= image_tag "gustavo.jpg", alt: "Gustavo Carvalho", class: "w-full h-full object-cover object-top" %>
+        </div>
+        <div>
+          <div class="font-bold">Gustavo Carvalho</div>
+          <div class="text-sm text-gray-500">Tech Lead, V360</div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
