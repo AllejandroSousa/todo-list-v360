@@ -7,21 +7,21 @@ export default class extends Controller {
   toggle(event) {
     event.preventDefault()
     this.toggleableTargets.forEach((el) => {
-      el.classList.toggle(this.hiddenClass)
+      el.classList.toggle("hidden")
     })
   }
 
   show(event) {
     if (event) event.preventDefault()
     this.toggleableTargets.forEach((el) => {
-      el.classList.remove(this.hiddenClass)
+      el.classList.remove("hidden")
     })
   }
 
   hide(event) {
     if (event) event.preventDefault()
     this.toggleableTargets.forEach((el) => {
-      el.classList.add(this.hiddenClass)
+      el.classList.add("hidden")
     })
   }
 }
