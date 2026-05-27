@@ -1,11 +1,25 @@
 <%= turbo_frame_tag dom_id(task) do %>
+  <%
+    priority_classes = case task.priority
+                       when 1 then "border-[#E34432] bg-[#E34432]/10 hover:bg-[#E34432]/20"
+                       when 2 then "border-[#F29F05] bg-[#F29F05]/10 hover:bg-[#F29F05]/20"
+                       when 3 then "border-[#246FE0] bg-[#246FE0]/10 hover:bg-[#246FE0]/20"
+                       else "border-gray-300 hover:bg-gray-200 group-hover:border-gray-400"
+                       end
+    tick_color = case task.priority
+                 when 1 then "text-[#E34432]"
+                 when 2 then "text-[#F29F05]"
+                 when 3 then "text-[#246FE0]"
+                 else "text-gray-500"
+                 end
+  %>
   <div class="group flex items-start px-2 py-3 hover:bg-gray-50 rounded-lg cursor-pointer border-b border-gray-100 last:border-0 transition-colors duration-200">
     <!-- Checkbox (Form) -->
     <%= form_with(model: task, data: { turbo_stream: true }, class: "flex-shrink-0 mr-3 mt-0.5") do |f| %>
       <%= f.hidden_field :completed_at, value: Time.current %>
-      <button type="submit" class="w-5 h-5 rounded-full border border-gray-300 group-hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 flex items-center justify-center hover:bg-gray-200 transition-colors">
+      <button type="submit" class="w-5 h-5 rounded-full border focus:outline-none focus:ring-2 focus:ring-red-500 flex items-center justify-center transition-colors <%= priority_classes %>">
         <!-- SVG tick appears on hover -->
-        <svg class="w-3.5 h-3.5 text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+        <svg class="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity <%= tick_color %>" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
       </button>
     <% end %>
     
@@ -18,15 +32,26 @@
     </div>
 
     <!-- Meta -->
-    <div class="flex-shrink-0 flex items-center space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
-      <% if task.project %>
-        <span class="text-xs text-gray-500 flex items-center">
-          <%= task.project.name %>
-          <span class="w-2 h-2 rounded-full ml-1" style="background-color: <%= task.project.color %>;"></span>
+    <div class="flex-shrink-0 flex items-center space-x-2">
+      <!-- Date Indicator -->
+      <% if task.due_date %>
+        <span class="text-xs flex items-center <%= task.due_date < Date.today ? 'text-[#E34432]' : (task.due_date == Date.today ? 'text-[#058527]' : 'text-gray-500') %>">
+          <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+          <%= task.due_date.strftime("%b %d") %>
         </span>
-      <% else %>
-         <span class="text-xs text-gray-500">Inbox</span>
       <% end %>
+      
+      <!-- Project/Inbox Indicator (Shows on hover) -->
+      <div class="opacity-0 group-hover:opacity-100 transition-opacity flex items-center">
+        <% if task.project %>
+          <span class="text-[11px] text-gray-500 flex items-center">
+            <%= task.project.name %>
+            <span class="w-1.5 h-1.5 rounded-full ml-1" style="background-color: <%= task.project.color %>;"></span>
+          </span>
+        <% else %>
+           <span class="text-[11px] text-gray-400">Inbox</span>
+        <% end %>
+      </div>
     </div>
   </div>
 <% end %>

@@ -1,5 +1,16 @@
 <% if @task.completed_at.present? %>
   <%= turbo_stream.remove dom_id(@task) %>
+  <%= turbo_stream.append "flash_messages", partial: "shared/toast", locals: { message: "1 task completed", action_name: "Undo", action_url: task_path(@task, task: { completed_at: "" }), method: :patch } %>
 <% else %>
-  <%= turbo_stream.replace dom_id(@task), partial: "tasks/task", locals: { task: @task } %>
+  <%= turbo_stream.remove dom_id(@task) %>
+  
+  <%= turbo_stream.prepend "tasks_list", partial: "tasks/task", locals: { task: @task } %>
+  <% if @task.project %>
+    <%= turbo_stream.prepend "project_#{@task.project.id}_tasks", partial: "tasks/task", locals: { task: @task } %>
+  <% end %>
+  <% if @task.due_date %>
+    <%= turbo_stream.prepend "upcoming_tasks_#{@task.due_date.strftime('%Y-%m-%d')}", partial: "tasks/task", locals: { task: @task } %>
+  <% end %>
+  
+  <%= turbo_stream.update "flash_messages", "" %>
 <% end %>
