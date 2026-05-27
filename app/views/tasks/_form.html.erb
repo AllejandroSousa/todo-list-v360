@@ -1,5 +1,75 @@
-<%= form_with(model: task || Task.new, class: "border border-gray-200 rounded-xl p-3 bg-white shadow-sm mb-2 group", data: { action: "turbo:submit-end->toggle#hideOnSuccess" }) do |form| %>
-  <%= form.hidden_field :project_id, value: local_assigns[:project_id] %>
+<style>
+  /* Flatpickr overrides to match Todoist */
+  .flatpickr-calendar.inline {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+  .flatpickr-months {
+    margin-bottom: 10px;
+  }
+  .flatpickr-month {
+    height: 32px !important;
+  }
+  .flatpickr-current-month {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .flatpickr-current-month .numInputWrapper {
+    width: 6ch;
+  }
+  .flatpickr-prev-month, .flatpickr-next-month {
+    padding: 5px !important;
+  }
+  .flatpickr-prev-month svg, .flatpickr-next-month svg {
+    width: 12px !important;
+    height: 12px !important;
+    fill: #666 !important;
+  }
+  .flatpickr-weekday {
+    color: #666 !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+  }
+  .flatpickr-day {
+    border: none !important;
+    border-radius: 4px !important;
+    color: #333 !important;
+    font-size: 13px !important;
+    height: 32px !important;
+    line-height: 32px !important;
+  }
+  .flatpickr-day.selected {
+    background: #E34432 !important;
+    color: white !important;
+    font-weight: bold !important;
+  }
+  .flatpickr-day.today {
+    color: #E34432 !important;
+    font-weight: bold !important;
+  }
+  .flatpickr-day:hover {
+    background: #f3f4f6 !important;
+  }
+  .flatpickr-innerContainer {
+    border-top: 1px solid #f3f4f6;
+    padding-top: 10px;
+  }
+</style>
+
+<%= form_with(model: task || Task.new, 
+      class: "border border-gray-200 rounded-xl p-3 bg-white shadow-sm mb-2 group", 
+      data: { 
+        controller: "task-form", 
+        action: "turbo:submit-end->toggle#hideOnSuccess click@window->task-form#closeMenu" 
+      }) do |form| %>
+  
+  <%= form.hidden_field :project_id, value: local_assigns[:project_id], data: { task_form_target: "projectHiddenInput" } %>
   
   <div class="mb-1">
     <%= form.text_field :content, placeholder: "Task name", class: "w-full border-0 focus:ring-0 p-0 text-sm font-semibold text-[#25221E] placeholder-gray-400 bg-transparent outline-none", autofocus: true, required: true %>
@@ -10,41 +80,143 @@
   </div>
 
   <div class="flex items-center space-x-2 mb-3">
-    <!-- Date Button -->
+    <!-- Custom Date Picker Dropdown -->
     <div class="relative">
-      <%= form.date_field :due_date, value: local_assigns[:due_date], class: "absolute inset-0 opacity-0 cursor-pointer w-full h-full z-10" %>
-      <button type="button" class="flex items-center space-x-1 px-2.5 py-1 rounded-md border border-gray-200 text-gray-500 hover:bg-gray-50 transition-colors pointer-events-none">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-        <span class="text-xs font-medium">Date</span>
+      <%= form.hidden_field :due_date, value: local_assigns[:due_date], data: { task_form_target: "actualDateInput" } %>
+      <input type="text" data-task-form-target="dateInput" style="display: none !important;">
+      
+      <button type="button" data-task-form-target="dateButton" data-action="click->task-form#toggleDateMenu" class="flex items-center space-x-1 px-2.5 py-1 rounded-md border border-gray-200 text-gray-500 hover:bg-gray-50 cursor-pointer transition-colors">
+        <svg class="w-4 h-4" data-task-form-target="dateIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+        <span class="text-xs font-medium" data-task-form-target="dateLabel">Date</span>
+        <!-- Clear Date Button (shows only when selected) -->
+        <div data-task-form-target="clearDateBtn" data-action="click->task-form#clearDate" class="hidden ml-1 hover:text-gray-700 cursor-pointer">
+           <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </div>
       </button>
+
+      <!-- Date Menu (Matches Image 1) -->
+      <div data-task-form-target="dateMenu" class="hidden absolute top-full mt-1 left-0 w-[260px] bg-white border border-gray-200 rounded-lg shadow-lg z-30 pb-2">
+        <div class="p-2">
+           <input type="text" placeholder="Type a date" class="w-full text-sm border-0 focus:ring-0 p-1 placeholder-gray-400 text-gray-700">
+        </div>
+        <div class="border-t border-gray-100 py-1">
+          <button type="button" data-action="click->task-form#setDateShortcut" data-shortcut="today" class="w-full text-left px-3 py-1.5 hover:bg-gray-50 flex items-center justify-between group">
+            <div class="flex items-center space-x-3">
+              <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path><text x="12" y="15" text-anchor="middle" font-size="8" font-weight="bold" fill="currentColor" stroke="none"><%= Date.today.day %></text></svg>
+              <span class="text-[13px] font-medium text-gray-700">Today</span>
+            </div>
+            <span class="text-xs text-gray-400" data-task-form-target="shortcutTodayLabel"></span>
+          </button>
+          
+          <button type="button" data-action="click->task-form#setDateShortcut" data-shortcut="tomorrow" class="w-full text-left px-3 py-1.5 hover:bg-gray-50 flex items-center justify-between group">
+            <div class="flex items-center space-x-3">
+              <svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" stroke-width="1.5"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.657-5.657l1.414-1.414M4.929 19.071l1.414-1.414m0-11.314L4.929 4.929m14.142 14.142l-1.414-1.414"/></svg>
+              <span class="text-[13px] font-medium text-gray-700">Tomorrow</span>
+            </div>
+            <span class="text-xs text-gray-400" data-task-form-target="shortcutTomorrowLabel"></span>
+          </button>
+          
+          <button type="button" data-action="click->task-form#setDateShortcut" data-shortcut="weekend" class="w-full text-left px-3 py-1.5 hover:bg-gray-50 flex items-center justify-between group">
+            <div class="flex items-center space-x-3">
+              <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 10h14a2 2 0 012 2v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4a2 2 0 012-2zM5 10V6a2 2 0 012-2h10a2 2 0 012 2v4"></path></svg>
+              <span class="text-[13px] font-medium text-gray-700">This weekend</span>
+            </div>
+            <span class="text-xs text-gray-400">Sat</span>
+          </button>
+          
+          <button type="button" data-action="click->task-form#setDateShortcut" data-shortcut="next_week" class="w-full text-left px-3 py-1.5 hover:bg-gray-50 flex items-center justify-between group">
+            <div class="flex items-center space-x-3">
+              <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path></svg>
+              <span class="text-[13px] font-medium text-gray-700">Next week</span>
+            </div>
+            <span class="text-xs text-gray-400" data-task-form-target="shortcutNextWeekLabel"></span>
+          </button>
+        </div>
+        
+        <div class="px-3 pt-1">
+          <div data-task-form-target="calendarContainer"></div>
+        </div>
+      </div>
     </div>
     
-    <!-- Priority Button (Visual Fake for now) -->
-    <button type="button" class="flex items-center space-x-1 px-2.5 py-1 rounded-md border border-gray-200 text-gray-500 hover:bg-gray-50 cursor-pointer transition-colors">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path></svg>
-      <span class="text-xs font-medium">Priority</span>
-      <%= form.hidden_field :priority, value: 4 %>
-    </button>
+    <!-- Priority Dropdown -->
+    <div class="relative">
+      <button type="button" data-action="click->task-form#togglePriorityMenu" class="flex items-center space-x-1 px-2.5 py-1 rounded-md border border-gray-200 text-gray-500 hover:bg-gray-50 cursor-pointer transition-colors">
+        <svg class="w-4 h-4 text-gray-400 transition-colors" data-task-form-target="priorityIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path></svg>
+        <span class="text-xs font-medium">Priority</span>
+      </button>
+      
+      <%= form.hidden_field :priority, value: 4, data: { task_form_target: "priorityInput" } %>
 
-    <!-- Labels Button -->
-    <button type="button" class="flex items-center space-x-1 px-2.5 py-1 rounded-md border border-gray-200 text-gray-500 hover:bg-gray-50 cursor-pointer transition-colors">
+      <!-- Priority Menu -->
+      <div data-task-form-target="priorityMenu" class="hidden absolute top-full mt-1 left-0 w-36 bg-white border border-gray-200 rounded-lg shadow-lg py-1 z-20">
+        <button type="button" data-action="click->task-form#selectPriority" data-priority="1" class="w-full text-left px-3 py-1.5 hover:bg-gray-50 flex items-center space-x-2">
+          <svg class="w-4 h-4 text-[#E34432]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path></svg>
+          <span class="text-[13px] font-medium text-gray-700">Priority 1</span>
+        </button>
+        <button type="button" data-action="click->task-form#selectPriority" data-priority="2" class="w-full text-left px-3 py-1.5 hover:bg-gray-50 flex items-center space-x-2">
+          <svg class="w-4 h-4 text-[#F29F05]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path></svg>
+          <span class="text-[13px] font-medium text-gray-700">Priority 2</span>
+        </button>
+        <button type="button" data-action="click->task-form#selectPriority" data-priority="3" class="w-full text-left px-3 py-1.5 hover:bg-gray-50 flex items-center space-x-2">
+          <svg class="w-4 h-4 text-[#246FE0]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path></svg>
+          <span class="text-[13px] font-medium text-gray-700">Priority 3</span>
+        </button>
+        <button type="button" data-action="click->task-form#selectPriority" data-priority="4" class="w-full text-left px-3 py-1.5 hover:bg-gray-50 flex items-center space-x-2">
+          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path></svg>
+          <span class="text-[13px] font-medium text-gray-700">Priority 4</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Labels Button (Mock for Phase 9) -->
+    <button type="button" title="Labels will be added in Phase 9" class="flex items-center space-x-1 px-2.5 py-1 rounded-md border border-gray-200 text-gray-500 hover:bg-gray-50 cursor-pointer transition-colors opacity-60">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
       <span class="text-xs font-medium">Labels</span>
     </button>
   </div>
   
-  <div class="flex items-center justify-between border-t border-gray-100 pt-3">
-    <div>
-      <% unless local_assigns[:project_id] %>
-        <div class="flex items-center space-x-1 px-2 py-1 hover:bg-gray-100 rounded-md cursor-pointer transition-colors">
-          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path></svg>
-          <span class="text-xs font-medium text-gray-600">Inbox</span>
+  <!-- Footer (Matches Image 3 layout) -->
+  <div class="flex items-center justify-end border-t border-gray-100 pt-3 relative">
+    
+    <!-- Project Selector Dropdown (Now on the right side next to Cancel button) -->
+    <div class="relative mr-2">
+      <button type="button" data-action="click->task-form#toggleProjectMenu" class="flex items-center space-x-1.5 px-2.5 py-1.5 hover:bg-gray-100 rounded-md cursor-pointer transition-colors">
+        <span data-task-form-target="projectIconContainer" class="flex items-center text-gray-500">
+          <!-- Default Inbox Icon -->
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path></svg>
+        </span>
+        <span class="text-[13px] font-medium text-gray-700" data-task-form-target="projectLabel">
+          <%= local_assigns[:project_id] ? current_user.projects.find(local_assigns[:project_id]).name : "Inbox" %>
+        </span>
+        <svg class="w-3 h-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+      </button>
+
+      <!-- Project Menu -->
+      <div data-task-form-target="projectMenu" class="hidden absolute bottom-full right-0 mb-1 w-[260px] bg-white border border-gray-200 rounded-lg shadow-lg py-2 z-20">
+        <div class="px-2 mb-2">
+          <input type="text" placeholder="Type a project name" class="w-full text-sm border border-gray-200 rounded-md focus:ring-0 focus:border-gray-300 px-2 py-1 placeholder-gray-400 text-gray-700">
         </div>
-      <% end %>
+        <div class="max-h-48 overflow-y-auto">
+          <button type="button" data-action="click->task-form#selectProject" data-project-id="" data-project-name="Inbox" class="w-full text-left px-3 py-1.5 hover:bg-gray-50 flex items-center space-x-2">
+            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path></svg>
+            <span class="text-[13px] font-medium text-gray-700">Inbox</span>
+          </button>
+          
+          <div class="px-3 py-1 mt-1 text-xs font-semibold text-gray-500">My Projects</div>
+          <% current_user.projects.each do |p| %>
+            <button type="button" data-action="click->task-form#selectProject" data-project-id="<%= p.id %>" data-project-name="<%= p.name %>" class="w-full text-left px-3 py-1.5 hover:bg-gray-50 flex items-center space-x-2">
+              <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"></path></svg>
+              <span class="text-[13px] font-medium text-gray-700 truncate"><%= p.name %></span>
+            </button>
+          <% end %>
+        </div>
+      </div>
     </div>
+
     <div class="flex space-x-2">
-      <button type="button" data-action="toggle#toggle" class="px-3 py-1.5 text-[13px] font-semibold text-gray-600 bg-gray-50 hover:bg-gray-100 rounded-lg cursor-pointer transition-colors">Cancel</button>
-      <%= form.submit "Add task", class: "px-3 py-1.5 text-[13px] font-semibold text-white bg-[#E34432] hover:bg-[#c53727] rounded-lg cursor-pointer transition-colors disabled:opacity-50" %>
+      <button type="button" data-action="toggle#toggle" class="px-3 py-1.5 text-[13px] font-semibold text-gray-700 bg-gray-50 hover:bg-gray-100 rounded-md cursor-pointer transition-colors border border-transparent">Cancel</button>
+      <%= form.submit "Add task", class: "px-3 py-1.5 text-[13px] font-semibold text-white bg-[#E34432] hover:bg-[#c53727] rounded-md cursor-pointer transition-colors disabled:opacity-50" %>
     </div>
   </div>
 <% end %>
