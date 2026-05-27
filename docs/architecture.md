@@ -15,13 +15,11 @@ Nossa filosofia central é: **Arquitetura Limpa, Código Idiomático e Simplicid
 - **Devise para Autenticação:** Ao invés de construir um sistema de autenticação do zero (usando `has_secure_password`), usaremos a gem Devise por sua maturidade, segurança e facilidade de extensão (ex: reset de senha, bloqueios).
 - **PostgreSQL Local via Docker:** Mantém o host limpo e aproxima o ambiente de desenvolvimento da produção.
 
-## 3. Modelagem do Banco de Dados (Previsão)
-A modelagem inicial contemplará:
-- **Users:** (Gerenciado pelo Devise).
-- **Projects:** Coleções de tarefas (nome, cor, favoritado). Relaciona com User.
-- **Tasks:** (nome, descrição, data_conclusao, prioridade, status). Relaciona com Project e User.
-
-*(A modelagem exata, constraints e índices serão detalhados aqui conforme as tabelas forem geradas).*
+## 3. Modelagem do Banco de Dados
+A modelagem inicial contempla:
+- **Users:** Gerenciado pelo Devise. A tabela foi criada com os campos padrões (`email`, `encrypted_password`, tokens de reset, etc) e índices únicos para o e-mail e o token de reset. (Gerado em 27/05/2026).
+- **Projects:** Coleções de tarefas (nome, cor, favoritado). Relaciona com User. *(A ser implementado)*
+- **Tasks:** (nome, descrição, data_conclusao, prioridade, status). Relaciona com Project e User. *(A ser implementado)*
 
 ## 4. Regras de Negócio e Services
 - Evitaremos lógica complexa em Controllers e Views.
@@ -29,7 +27,7 @@ A modelagem inicial contemplará:
 - **Modelos gordos, controllers magros**, mas mantendo os modelos coesos através de **Concerns** caso cresçam muito.
 
 ## 5. Estratégias de Autenticação e Autorização
-- **Autenticação:** Devise (Sessões).
+- **Autenticação:** Utilizamos a gem Devise com os módulos padrão (`database_authenticatable`, `registerable`, `recoverable`, `rememberable`, `validatable`). As views de sessão e registro foram estilizadas com TailwindCSS para maior fluidez e melhor UX. Testes automatizados cobrem o fluxo via RSpec.
 - **Autorização:** Futuramente implementada (Pundit ou nativa via escopos) para garantir que um usuário nunca consiga acessar ou modificar tarefas de outro (`current_user.tasks`).
 
 ## 6. Fluxo das Requisições
