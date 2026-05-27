@@ -5,6 +5,7 @@ Rails.application.routes.draw do
     root "dashboard#inbox", as: :authenticated_root
     get "inbox", to: "dashboard#inbox"
     get "today", to: "dashboard#today"
+    get "settings", to: "settings#index"
     resources :tasks, only: [:create, :update, :destroy]
     resources :projects, only: [:show, :create, :update, :destroy]
   end
