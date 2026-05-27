@@ -1,0 +1,32 @@
+<%= turbo_frame_tag dom_id(task) do %>
+  <div class="group flex items-start px-2 py-3 hover:bg-gray-50 rounded-lg cursor-pointer border-b border-gray-100 last:border-0 transition-colors duration-200">
+    <!-- Checkbox (Form) -->
+    <%= form_with(model: task, data: { turbo_stream: true }, class: "flex-shrink-0 mr-3 mt-0.5") do |f| %>
+      <%= f.hidden_field :completed_at, value: Time.current %>
+      <button type="submit" class="w-5 h-5 rounded-full border border-gray-300 group-hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 flex items-center justify-center hover:bg-gray-200 transition-colors">
+        <!-- SVG tick appears on hover -->
+        <svg class="w-3.5 h-3.5 text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+      </button>
+    <% end %>
+    
+    <!-- Task Content -->
+    <div class="flex-1 min-w-0">
+      <p class="text-sm text-gray-900 leading-snug"><%= task.content %></p>
+      <% if task.description.present? %>
+        <p class="text-xs text-gray-500 mt-1 line-clamp-1"><%= task.description %></p>
+      <% end %>
+    </div>
+
+    <!-- Meta -->
+    <div class="flex-shrink-0 flex items-center space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
+      <% if task.project %>
+        <span class="text-xs text-gray-500 flex items-center">
+          <%= task.project.name %>
+          <span class="w-2 h-2 rounded-full ml-1" style="background-color: <%= task.project.color %>;"></span>
+        </span>
+      <% else %>
+         <span class="text-xs text-gray-500">Inbox</span>
+      <% end %>
+    </div>
+  </div>
+<% end %>

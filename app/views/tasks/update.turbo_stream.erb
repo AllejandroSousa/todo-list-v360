@@ -1,0 +1,5 @@
+<% if @task.completed_at.present? %>
+  <%= turbo_stream.remove dom_id(@task) %>
+<% else %>
+  <%= turbo_stream.replace dom_id(@task), partial: "tasks/task", locals: { task: @task } %>
+<% end %>

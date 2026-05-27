@@ -7,6 +7,8 @@ Rails.application.routes.draw do
     get "today", to: "dashboard#today"
   end
 
+  resources :tasks, only: [:create, :update, :destroy]
+
   unauthenticated do
     root "devise/sessions#new", as: :unauthenticated_root
   end

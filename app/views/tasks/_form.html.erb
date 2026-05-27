@@ -1,0 +1,17 @@
+<%= form_with(model: task || Task.new, class: "border border-gray-200 rounded-lg p-3 bg-white shadow-sm mb-2", data: { action: "turbo:submit-end->toggle#hide" }) do |form| %>
+  <%= form.hidden_field :project_id, value: local_assigns[:project_id] %>
+  <%= form.hidden_field :due_date, value: local_assigns[:due_date] %>
+  
+  <div class="mb-2">
+    <%= form.text_field :content, placeholder: "Task name", class: "w-full border-0 focus:ring-0 p-0 text-sm font-medium text-gray-900 placeholder-gray-400 bg-transparent outline-none", autofocus: true, required: true %>
+  </div>
+  
+  <div class="mb-3">
+    <%= form.text_area :description, placeholder: "Description", class: "w-full border-0 focus:ring-0 p-0 text-xs text-gray-600 placeholder-gray-400 bg-transparent outline-none resize-none", rows: 1 %>
+  </div>
+  
+  <div class="flex items-center justify-end space-x-2 border-t border-gray-100 pt-3">
+    <button type="button" data-action="toggle#hide" class="px-3 py-1.5 text-xs font-semibold text-gray-600 bg-gray-50 hover:bg-gray-100 rounded-md cursor-pointer transition-colors">Cancel</button>
+    <%= form.submit "Add task", class: "px-3 py-1.5 text-xs font-semibold text-white bg-[#dc4c3e] hover:bg-[#c53727] rounded-md cursor-pointer transition-colors disabled:opacity-50" %>
+  </div>
+<% end %>
