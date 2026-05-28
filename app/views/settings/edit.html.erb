@@ -1,0 +1,7 @@
+<%= turbo_frame_tag "settings_#{@update_field}" do %>
+  <% if @update_field == "email" %>
+    <%= render "email_form" %>
+  <% elsif @update_field == "password" %>
+    <%= render "password_form" %>
+  <% end %>
+<% end %>

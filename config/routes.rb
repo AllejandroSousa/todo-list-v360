@@ -7,6 +7,11 @@ Rails.application.routes.draw do
   get "upcoming", to: "upcoming#index"
   get "filters-labels", to: "filters_labels#index", as: :filters_labels
   get "settings", to: "settings#index"
+  resource :settings, only: [:edit] do
+    patch :update_preferences
+    patch :update_email
+    patch :update_password
+  end
   get "help/filters", to: "help#filters"
   resources :tasks, only: [:show, :new, :create, :update, :destroy, :edit] do
     resources :comments, only: [:create, :destroy]

@@ -29,20 +29,26 @@
   .flatpickr-prev-month svg, .flatpickr-next-month svg {
     width: 12px !important;
     height: 12px !important;
+  }
+  html:not(.dark) .flatpickr-prev-month svg, html:not(.dark) .flatpickr-next-month svg {
     fill: #666 !important;
   }
   .flatpickr-weekday {
-    color: #666 !important;
     font-size: 11px !important;
     font-weight: 600 !important;
+  }
+  html:not(.dark) .flatpickr-weekday {
+    color: #666 !important;
   }
   .flatpickr-day {
     border: none !important;
     border-radius: 4px !important;
-    color: #333 !important;
     font-size: 13px !important;
     height: 32px !important;
     line-height: 32px !important;
+  }
+  html:not(.dark) .flatpickr-day {
+    color: #333 !important;
   }
   .flatpickr-day.selected {
     background: #E34432 !important;
@@ -53,12 +59,14 @@
     color: #E34432 !important;
     font-weight: bold !important;
   }
-  .flatpickr-day:hover {
+  html:not(.dark) .flatpickr-day:hover {
     background: #f3f4f6 !important;
   }
   .flatpickr-innerContainer {
-    border-top: 1px solid #f3f4f6;
     padding-top: 10px;
+  }
+  html:not(.dark) .flatpickr-innerContainer {
+    border-top: 1px solid #f3f4f6;
   }
 </style>
 

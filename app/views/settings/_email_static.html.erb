@@ -1,0 +1,9 @@
+<%= turbo_frame_tag "settings_email" do %>
+  <div>
+    <label class="block text-sm font-medium text-gray-700 mb-2"><%= t('settings.account.email') %></label>
+    <div class="flex items-center justify-between">
+      <span class="text-gray-900 font-medium"><%= current_user.email %></span>
+      <%= link_to t('settings.account.change'), edit_settings_path(update_field: "email"), class: "text-sm font-medium text-red-600 hover:text-red-700 cursor-pointer" %>
+    </div>
+  </div>
+<% end %>

@@ -34,6 +34,9 @@ application.register("task-form", TaskFormController)
 import TaskNavController from "controllers/task_nav_controller"
 application.register("task-nav", TaskNavController)
 
+import ThemeController from "controllers/theme_controller"
+application.register("theme", ThemeController)
+
 import ToastController from "controllers/toast_controller"
 application.register("toast", ToastController)
 

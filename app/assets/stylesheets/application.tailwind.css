@@ -11,3 +11,340 @@ html { scroll-behavior: smooth; }
 .transition-\[grid-template-rows\] {
   transition-property: grid-template-rows;
 }
+
+/* Premium Dark Mode Styling Overrides */
+html.dark, html.dark body {
+  background-color: #0f0f11 !important;
+  color: #f3f4f6 !important;
+}
+
+html.dark div[class*="bg-[#fcfaf8]"],
+html.dark div[class*="bg-[#fdfbf7]"],
+html.dark .bg-\[\#fcfaf8\],
+html.dark body.bg-\[\#fcfaf8\] {
+  background-color: #0f0f11 !important;
+}
+
+/* Sidebar Dark Theme */
+html.dark aside {
+  background-color: #141416 !important;
+  border-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+html.dark aside a.text-gray-700,
+html.dark aside a.text-gray-500 {
+  color: #d1d5db !important;
+}
+
+html.dark aside a.text-gray-700:hover,
+html.dark aside a.text-gray-500:hover,
+html.dark aside button:hover {
+  background-color: #1e1e22 !important;
+  color: #ffffff !important;
+}
+
+html.dark aside a.bg-\[\#ffebee\].text-red-700 {
+  background-color: rgba(220, 76, 62, 0.15) !important;
+  color: #f87171 !important;
+}
+
+html.dark aside .text-gray-400 {
+  color: #9ca3af !important;
+}
+
+html.dark aside .bg-red-100 {
+  background-color: rgba(220, 76, 62, 0.2) !important;
+  color: #f87171 !important;
+}
+
+/* Main Area Dark Theme */
+html.dark main {
+  background-color: #0f0f11 !important;
+  border-color: rgba(255, 255, 255, 0.05) !important;
+  box-shadow: none !important;
+}
+
+/* Card & Container Overrides */
+html.dark .bg-white {
+  background-color: #18181b !important;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+html.dark .bg-gray-50\/50,
+html.dark .bg-gray-50 {
+  background-color: #141416 !important;
+}
+
+html.dark .border-gray-200,
+html.dark .border-gray-100,
+html.dark .border-gray-300 {
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Typography Overrides */
+html.dark .text-gray-900,
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4 {
+  color: #ffffff !important;
+}
+
+html.dark .text-gray-700,
+html.dark .text-gray-800 {
+  color: #e5e7eb !important;
+}
+
+html.dark .text-gray-600,
+html.dark .text-gray-500 {
+  color: #a1a1aa !important;
+}
+
+/* Input & Form Controls Dark Mode */
+html.dark input[type="text"],
+html.dark input[type="email"],
+html.dark input[type="password"],
+html.dark textarea,
+html.dark select {
+  background-color: #1e1e22 !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark input[type="text"]::placeholder,
+html.dark textarea::placeholder {
+  color: #71717a !important;
+}
+
+html.dark input:focus,
+html.dark textarea:focus,
+html.dark select:focus {
+  border-color: #dc4c3e !important;
+  outline: none !important;
+}
+
+/* Modals & Popups */
+html.dark [data-modal-target="container"] > div,
+html.dark [data-modal-target="projectContainer"] > div,
+html.dark [data-modal-target="detailContainer"] > div {
+  background-color: #18181b !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Buttons */
+html.dark button.bg-gray-100:hover,
+html.dark a.bg-gray-100:hover {
+  background-color: #27272a !important;
+}
+
+/* Settings Theme selection custom styles */
+html.dark [data-theme-target="card"] {
+  background-color: #18181b !important;
+}
+html.dark [data-theme-target="card"].border-gray-200 {
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+html.dark [data-theme-target="card"]:hover {
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Task details */
+html.dark .bg-gray-50\/40 {
+  background-color: #141416 !important;
+}
+
+/* --- Dark Theme Polishing Overrides --- */
+
+/* 1. Bulletproof Dark Mode Hovers using Class Attribute Substring matching */
+html.dark [class*="hover:bg-gray-50"]:hover,
+html.dark [class*="hover:bg-gray-100"]:hover,
+html.dark [class*="hover:bg-gray-200"]:hover,
+html.dark [class*="hover:bg-red-50"]:hover,
+html.dark [class*="hover:bg-red-100"]:hover {
+  background-color: #27272a !important; /* Premium Zinc-800 hover */
+  color: #ffffff !important;
+}
+
+/* Force child elements (links, texts, icons) of hovered containers to turn white for high contrast */
+html.dark [class*="hover:bg-gray-50"]:hover *,
+html.dark [class*="hover:bg-gray-100"]:hover *,
+html.dark [class*="hover:bg-gray-200"]:hover *,
+html.dark [class*="hover:bg-red-50"]:hover *,
+html.dark [class*="hover:bg-red-100"]:hover * {
+  color: #ffffff !important;
+}
+
+/* 2. Specific styles for Sidebar lists on Hover (Projects, Filters, Labels) */
+html.dark #projects_list li:hover,
+html.dark #filters_list li:hover,
+html.dark #labels_list li:hover {
+  background-color: #27272a !important;
+}
+html.dark #projects_list li:hover *,
+html.dark #filters_list li:hover *,
+html.dark #labels_list li:hover * {
+  color: #ffffff !important;
+}
+
+/* 3. Task Form Dropdown Menus (Priority, Labels, Projects, Date Shortcuts) */
+html.dark [data-task-form-target="priorityMenu"],
+html.dark [data-task-form-target="labelMenu"],
+html.dark [data-task-form-target="projectMenu"],
+html.dark [data-task-form-target="dateMenu"] {
+  background-color: #18181b !important; /* Zinc-900 style */
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Dropdown list non-hovered items default text */
+html.dark [data-task-form-target="priorityMenu"] button span,
+html.dark [data-task-form-target="labelMenu"] label span,
+html.dark [data-task-form-target="projectMenu"] button span,
+html.dark [data-task-form-target="dateMenu"] button span {
+  color: #d1d5db !important; /* Crisp gray-300 */
+}
+
+/* Inputs and checklist labels inside dropdowns */
+html.dark [data-task-form-target="projectMenu"] input[type="text"],
+html.dark [data-task-form-target="dateMenu"] input[type="text"] {
+  background-color: #1e1e22 !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Edit forms and lists wrappers under filters and labels */
+html.dark .bg-white {
+  background-color: #18181b !important;
+}
+html.dark .border-gray-100 {
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+html.dark .shadow-lg,
+html.dark .shadow-xl {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Color radio button offsets and peer validation */
+html.dark .peer:checked ~ [class*="peer-checked:border-gray-900"],
+html.dark .peer:checked + [class*="peer-checked:border-gray-900"] {
+  border-color: #ffffff !important;
+}
+
+/* Query Badges in filters/labels lists and show page */
+html.dark code.bg-gray-100,
+html.dark [class*="bg-gray-100"] code {
+  background-color: #27272a !important;
+  color: #f3f4f6 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+html.dark .bg-gray-100 {
+  background-color: #27272a !important;
+  color: #f3f4f6 !important;
+}
+
+/* Upcoming Calendar Sticky Header background */
+html.dark [class*="bg-white/95"] {
+  background-color: rgba(15, 15, 17, 0.95) !important;
+  border-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Flatpickr Calendar Dark Mode styling */
+html.dark .flatpickr-calendar {
+  background-color: #18181b !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.5) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+html.dark .flatpickr-calendar.arrowTop:before,
+html.dark .flatpickr-calendar.arrowTop:after {
+  border-bottom-color: #18181b !important;
+}
+html.dark .flatpickr-calendar.arrowBottom:before,
+html.dark .flatpickr-calendar.arrowBottom:after {
+  border-top-color: #18181b !important;
+}
+html.dark .flatpickr-months {
+  background-color: #18181b !important;
+}
+html.dark .flatpickr-month {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+html.dark .flatpickr-current-month {
+  color: #ffffff !important;
+}
+html.dark .flatpickr-current-month select {
+  background-color: #18181b !important;
+  color: #ffffff !important;
+}
+html.dark .flatpickr-current-month .numInputWrapper span.arrowUp:after {
+  border-bottom-color: #ffffff !important;
+}
+html.dark .flatpickr-current-month .numInputWrapper span.arrowDown:after {
+  border-top-color: #ffffff !important;
+}
+html.dark .flatpickr-weekday {
+  color: #a1a1aa !important;
+}
+html.dark .flatpickr-day {
+  color: #e5e7eb !important;
+}
+html.dark .flatpickr-day:hover,
+html.dark .flatpickr-day.prevMonthDay:hover,
+html.dark .flatpickr-day.nextMonthDay:hover,
+html.dark .flatpickr-day.today:hover {
+  background-color: #27272a !important;
+  color: #ffffff !important;
+}
+html.dark .flatpickr-day.prevMonthDay,
+html.dark .flatpickr-day.nextMonthDay {
+  color: #52525b !important;
+}
+html.dark .flatpickr-day.selected {
+  background-color: #dc4c3e !important;
+  color: #ffffff !important;
+}
+html.dark .flatpickr-day.today {
+  color: #dc4c3e !important;
+  border-color: #dc4c3e !important;
+}
+html.dark .flatpickr-innerContainer {
+  border-top-color: rgba(255, 255, 255, 0.08) !important;
+}
+html.dark .flatpickr-days {
+  background-color: #18181b !important;
+  border: none !important;
+}
+
+/* Premium Dark Theme Polishing Overrides (Phase 4) */
+html.dark select.bg-transparent,
+html.dark input.bg-transparent {
+  background-color: transparent !important;
+}
+
+html.dark select.bg-transparent:hover,
+html.dark input.bg-transparent:hover {
+  background-color: #27272a !important;
+}
+
+html.dark .text-\[\#25221E\] {
+  color: #ffffff !important;
+}
+
+html.dark .text-gray-400 {
+  color: #a1a1aa !important;
+}
+
+html.dark input[type="checkbox"] {
+  background-color: #1e1e22 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark input[type="checkbox"]:focus {
+  --tw-ring-color: #dc4c3e !important;
+}
+
+html.dark .bg-red-50 {
+  background-color: rgba(220, 76, 62, 0.15) !important;
+  color: #f87171 !important;
+  border-color: rgba(220, 76, 62, 0.25) !important;
+}
