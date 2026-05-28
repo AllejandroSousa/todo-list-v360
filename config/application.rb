@@ -38,5 +38,9 @@ module TodoListV360
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+
+    # Set default and available locales
+    config.i18n.default_locale = :"pt-BR"
+    config.i18n.available_locales = [:"pt-BR", :en, :es]
   end
 end

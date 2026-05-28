@@ -5,6 +5,8 @@ class ApplicationController < ActionController::Base
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
 
+  before_action :set_locale
+
   protected
 
   def authenticate_user!
@@ -13,5 +15,11 @@ class ApplicationController < ActionController::Base
     else
       redirect_to unauthenticated_root_path, alert: "Você precisa estar logado para acessar esta página."
     end
+  end
+
+  private
+
+  def set_locale
+    I18n.locale = current_user&.locale || I18n.default_locale
   end
 end

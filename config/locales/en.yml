@@ -1,31 +1,41 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
-
 en:
   hello: "Hello world"
+  sidebar:
+    inbox: "Inbox"
+    today: "Today"
+    upcoming: "Upcoming"
+    filters_labels: "Filters & Labels"
+    my_projects: "My Projects"
+    add_task: "Add task"
+    filters_help: "Filters Help"
+    logout: "Log out"
+    add_project: "Add project"
+  settings:
+    title: "Settings"
+    subtitle: "Manage your account preferences and customize your experience."
+    account:
+      title: "Account"
+      subtitle: "Update your personal information."
+      email: "Email address"
+      password: "Password"
+      change: "Change"
+      update: "Update"
+      current_password: "Current password"
+      new_password: "New password"
+      password_confirmation: "Confirm new password"
+      confirm_to_save: "Enter your current password to confirm changes."
+      save: "Save"
+      cancel: "Cancel"
+      email_success: "Email address successfully updated."
+      password_success: "Password successfully updated."
+      invalid_password: "Incorrect current password."
+    preferences:
+      title: "Preferences"
+      subtitle: "Customize how Todo List V360 looks and behaves."
+      theme: "Theme"
+      theme_light: "Light"
+      theme_dark: "Dark"
+      theme_system: "System"
+      language: "Language"
+      language_help: "Currently, only English, Portuguese, and Spanish are supported."
+      success: "Preferences successfully updated."
