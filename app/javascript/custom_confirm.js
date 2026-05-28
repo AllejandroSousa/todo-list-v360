@@ -1,5 +1,5 @@
 // Using global Turbo object provided by turbo-rails
-Turbo.setConfirmMethod((message, element) => {
+Turbo.config.forms.confirm = (message, element) => {
   let dialog = document.getElementById("turbo-confirm-dialog")
   
   if (!dialog) {
@@ -30,4 +30,4 @@ Turbo.setConfirmMethod((message, element) => {
       resolve(dialog.returnValue === "confirm")
     }, { once: true })
   })
-})
+}

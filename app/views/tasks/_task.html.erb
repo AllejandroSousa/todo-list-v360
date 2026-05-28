@@ -24,8 +24,8 @@
     <% end %>
     
     <!-- Task Content -->
-    <%= button_to task_path(task), method: :get, form: { data: { turbo_stream: true } }, form_class: "flex-1 min-w-0 block", class: "w-full text-left bg-transparent border-none cursor-pointer p-0 focus:outline-none", data: { action: "click->modal#openDetail" } do %>
-      <div class="text-sm text-gray-900 leading-snug"><%= task.content %></div>
+    <%= button_to task_path(task), method: :get, form: { data: { turbo_stream: true } }, form_class: "flex-1 min-w-0 block", class: "w-full text-left bg-transparent border-none cursor-pointer p-0 focus:outline-none min-w-0", data: { action: "click->modal#openDetail" } do %>
+      <div class="text-sm text-gray-900 leading-snug break-all whitespace-normal min-w-0"><%= task.content %></div>
       <% if task.description.present? %>
         <div class="text-xs text-gray-500 mt-1 line-clamp-1"><%= task.description %></div>
       <% end %>
@@ -88,7 +88,7 @@
     <!-- Meta / Actions -->
     <div class="flex-shrink-0 flex items-center space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
       <!-- Edit Icon -->
-      <%= link_to edit_task_path(task, format: :turbo_stream), data: { action: "click->modal#open" }, class: "p-1 text-gray-400 hover:text-gray-700 hover:bg-gray-200 rounded transition-all cursor-pointer" do %>
+      <%= link_to edit_task_path(task), class: "p-1 text-gray-400 hover:text-gray-700 hover:bg-gray-200 rounded transition-all cursor-pointer" do %>
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
       <% end %>
     </div>

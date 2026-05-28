@@ -4,6 +4,7 @@
 
 <%= turbo_stream.replace "global_new_task_form" do %>
   <%= turbo_frame_tag "global_new_task_form" do %>
+    <div data-controller="modal-trigger"></div>
     <%= render partial: "tasks/form", locals: { task: Task.new, extra_form_actions: "turbo:submit-end->modal#closeOnSuccess", cancel_action: "modal#close" } %>
   <% end %>
 <% end %>

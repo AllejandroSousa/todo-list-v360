@@ -72,6 +72,12 @@
   <%= form.hidden_field :project_id, value: local_assigns[:project_id], data: { task_form_target: "projectHiddenInput" } %>
   <%= form.hidden_field :parent_id, value: local_assigns[:parent_id] if local_assigns[:parent_id].present? %>
   
+  <% if form.object.errors.any? %>
+    <div class="mb-2 p-2 bg-red-50 text-red-600 text-[13px] font-medium rounded-md">
+      <%= form.object.errors.full_messages.join(", ") %>
+    </div>
+  <% end %>
+  
   <div class="mb-1">
     <%= form.text_field :content, placeholder: "Task name", class: "w-full border-0 focus:ring-0 p-0 text-sm font-semibold text-[#25221E] placeholder-gray-400 bg-transparent outline-none", autofocus: true, required: true %>
   </div>
@@ -233,7 +239,11 @@
     </div>
 
     <div class="flex space-x-2">
-      <button type="button" data-action="<%= local_assigns[:cancel_action] || 'toggle#toggle' %>" class="px-3 py-1.5 text-[13px] font-semibold text-gray-700 bg-gray-50 hover:bg-gray-100 rounded-md cursor-pointer transition-colors border border-transparent">Cancel</button>
+      <% if local_assigns[:cancel_link] %>
+        <%= link_to "Cancel", local_assigns[:cancel_link], class: "px-3 py-1.5 text-[13px] font-semibold text-gray-700 bg-gray-50 hover:bg-gray-100 rounded-md cursor-pointer transition-colors border border-transparent flex items-center" %>
+      <% else %>
+        <button type="button" data-action="<%= local_assigns[:cancel_action] ? (local_assigns[:cancel_action].include?('->') ? local_assigns[:cancel_action] : "click->#{local_assigns[:cancel_action]}") : 'click->toggle#toggle' %>" class="px-3 py-1.5 text-[13px] font-semibold text-gray-700 bg-gray-50 hover:bg-gray-100 rounded-md cursor-pointer transition-colors border border-transparent">Cancel</button>
+      <% end %>
       <%= form.submit (task.persisted? ? "Save" : "Add task"), class: "px-3 py-1.5 text-[13px] font-semibold text-white bg-[#E34432] hover:bg-[#c53727] rounded-md cursor-pointer transition-colors disabled:opacity-50" %>
     </div>
   </div>

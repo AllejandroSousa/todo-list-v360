@@ -3,12 +3,21 @@ import { Controller } from "@hotwired/stimulus"
 export default class extends Controller {
   static targets = ["container", "projectContainer", "detailContainer"]
 
+  closeAll() {
+    [this.containerTarget, this.projectContainerTarget, this.detailContainerTarget].forEach(container => {
+      if (container && !container.classList.contains("hidden")) {
+        container.classList.add("hidden")
+      }
+    })
+  }
+
   open(event) {
     if (event && event.currentTarget && event.currentTarget.tagName === 'A' && !event.currentTarget.dataset.turboStream) {
        event.preventDefault()
     } else if (event && !event.currentTarget) {
        event.preventDefault()
     }
+    this.closeAll()
     this.animateIn(this.containerTarget)
   }
 
@@ -25,6 +34,7 @@ export default class extends Controller {
 
   openProject(event) {
     if (event) event.preventDefault()
+    this.closeAll()
     this.animateIn(this.projectContainerTarget)
   }
 
@@ -34,6 +44,7 @@ export default class extends Controller {
   }
 
   openDetail(event) {
+    this.closeAll()
     this.animateIn(this.detailContainerTarget)
   }
 
