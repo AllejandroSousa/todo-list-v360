@@ -81,12 +81,7 @@
           <% end %>
 
           <!-- Title and Description -->
-          <div class="flex-1 min-w-0">
-            <h2 class="text-xl font-bold text-gray-900 leading-snug"><%= @task.content %></h2>
-            <% if @task.description.present? %>
-              <p class="text-sm text-gray-600 mt-2 whitespace-pre-wrap"><%= @task.description %></p>
-            <% end %>
-          </div>
+          <%= render partial: "tasks/inline_edit", locals: { task: @task } %>
         </div>
       </div>
       

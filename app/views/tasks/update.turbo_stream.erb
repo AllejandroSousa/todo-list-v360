@@ -6,5 +6,9 @@
 <% else %>
   <%= turbo_stream.replace @task, partial: "tasks/task", locals: { task: @task } rescue nil %>
   
+  <% if params[:context] == "modal" %>
+    <%= turbo_stream.replace "task_#{@task.id}_inline_edit", partial: "tasks/inline_edit", locals: { task: @task } %>
+  <% end %>
+
   <%= turbo_stream.update "flash_messages", "" %>
 <% end %>

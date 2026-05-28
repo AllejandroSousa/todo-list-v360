@@ -1,0 +1,36 @@
+<%= turbo_frame_tag "task_#{task.id}_inline_edit", class: "flex-1 min-w-0" do %>
+  <div class="flex-1 min-w-0" data-controller="inline-edit" data-action="keydown.esc->inline-edit#cancel">
+    <!-- Display Mode -->
+    <div data-inline-edit-target="display" data-action="click->inline-edit#edit" class="cursor-text group">
+      <h2 class="text-xl font-bold text-gray-900 leading-snug p-1.5 -ml-1.5 rounded hover:bg-gray-100 transition-colors">
+        <%= task.content %>
+      </h2>
+      <div class="text-sm mt-1 p-1.5 -ml-1.5 rounded hover:bg-gray-100 transition-colors <%= task.description.present? ? 'text-gray-600 whitespace-pre-wrap' : 'text-gray-400' %>"><%= task.description.presence || "Description" %></div>
+    </div>
+
+    <!-- Edit Mode -->
+    <div data-inline-edit-target="form" class="hidden">
+      <%= form_with(model: task, class: "flex flex-col gap-2", data: { turbo_frame: "_top" }) do |f| %>
+        <%= hidden_field_tag :context, "modal" %>
+        
+        <%= f.text_field :content, 
+              data: { 
+                inline_edit_target: "titleInput",
+                action: "keydown->inline-edit#submitOnEnter" 
+              }, 
+              class: "w-full text-xl font-bold text-gray-900 leading-snug p-1.5 border border-gray-300 rounded focus:ring-2 focus:ring-[#E34432] focus:border-transparent outline-none", 
+              required: true %>
+              
+        <%= f.text_area :description, 
+              placeholder: "Description",
+              class: "w-full text-sm text-gray-600 p-1.5 border border-gray-300 rounded focus:ring-2 focus:ring-[#E34432] focus:border-transparent outline-none resize-y min-h-[80px]", 
+              rows: 3 %>
+        
+        <div class="flex justify-end space-x-2 mt-2">
+          <button type="button" data-action="inline-edit#cancel" class="px-3 py-1.5 text-[13px] font-semibold text-gray-700 bg-gray-50 hover:bg-gray-100 rounded-md transition-colors border border-gray-200">Cancel</button>
+          <%= f.submit "Save", class: "px-3 py-1.5 text-[13px] font-semibold text-white bg-[#E34432] hover:bg-[#c53727] rounded-md cursor-pointer transition-colors disabled:opacity-50" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>
