@@ -1,1 +1,13 @@
 html { scroll-behavior: smooth; }
+.inbox-view .inbox-show-subtasks {
+  display: block;
+}
+.grid-rows-\[0fr\] {
+  grid-template-rows: 0fr;
+}
+.grid-rows-\[1fr\] {
+  grid-template-rows: 1fr;
+}
+.transition-\[grid-template-rows\] {
+  transition-property: grid-template-rows;
+}

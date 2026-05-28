@@ -1,10 +1,23 @@
-<%= turbo_stream.prepend "tasks_list", partial: "tasks/task", locals: { task: @task } %>
+<% if @task.parent_id.present? %>
+  <!-- If it's a subtask, we append it to the subtasks list in the modal -->
+  <%= turbo_stream.append "task_#{@task.parent_id}_subtasks", partial: "tasks/task", locals: { task: @task } %>
+  
+  <!-- We also update the parent task to reflect the new subtask count and the inline subtask list in inbox -->
+  <%= turbo_stream.replace dom_id(@task.parent), partial: "tasks/task", locals: { task: @task.parent } rescue nil %>
+  
+  <%= turbo_stream.append "flash_messages", partial: "shared/toast", locals: { message: "Sub-task added" } %>
+<% else %>
+  <!-- If it's a normal task, prepend to tasks_list -->
+  <%= turbo_stream.prepend "tasks_list", partial: "tasks/task", locals: { task: @task } %>
 
-<% if @task.due_date %>
-  <%= turbo_stream.prepend "upcoming_tasks_#{@task.due_date.strftime('%Y-%m-%d')}", partial: "tasks/task", locals: { task: @task } %>
+  <% if @task.due_date %>
+    <%= turbo_stream.prepend "upcoming_tasks_#{@task.due_date.strftime('%Y-%m-%d')}", partial: "tasks/task", locals: { task: @task } %>
+  <% end %>
+
+  <%= turbo_stream.append "flash_messages", partial: "shared/toast", locals: { message: "Task added to #{@task.project ? @task.project.name : 'Inbox'}" } %>
+  
+  <!-- Reset normal task form -->
+  <%= turbo_stream.update "new_task_form", partial: "tasks/form", locals: { task: Task.new } %>
 <% end %>
 
-<%= turbo_stream.append "flash_messages", partial: "shared/toast", locals: { message: "Task added to #{@task.project ? @task.project.name : 'Inbox'}" } %>
-
-<%= turbo_stream.update "new_task_form", partial: "tasks/form", locals: { task: Task.new } %>
 <%= turbo_stream.remove "empty_state" %>

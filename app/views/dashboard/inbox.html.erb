@@ -7,7 +7,7 @@
   </div>
 </div>
 
-<div class="" id="tasks_list">
+<div class="inbox-view" id="tasks_list">
   <% @tasks.each do |task| %>
     <%= render partial: 'tasks/task', locals: { task: task } %>
   <% end %>

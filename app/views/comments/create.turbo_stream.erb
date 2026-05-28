@@ -1,0 +1,2 @@
+<%= turbo_stream.append "task_#{@task.id}_comments", partial: "comments/comment", locals: { comment: @comment } %>
+<%= turbo_stream.replace "new_comment_form", partial: "comments/form", locals: { comment: Comment.new } %>

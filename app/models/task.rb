@@ -29,6 +29,13 @@ class Task < ApplicationRecord
     if saved_change_to_completed_at?
       action = completed_at.present? ? "completed" : "uncompleted"
       task_activities.create!(user_id: user_id, action_name: action, metadata: {})
+      
+      # Complete children if parent is completed
+      if completed_at.present?
+        subtasks.where(completed_at: nil).find_each do |subtask|
+          subtask.update(completed_at: completed_at)
+        end
+      end
     end
 
     if saved_change_to_priority?

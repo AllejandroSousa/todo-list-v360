@@ -70,6 +70,7 @@
       }) do |form| %>
   
   <%= form.hidden_field :project_id, value: local_assigns[:project_id], data: { task_form_target: "projectHiddenInput" } %>
+  <%= form.hidden_field :parent_id, value: local_assigns[:parent_id] if local_assigns[:parent_id].present? %>
   
   <div class="mb-1">
     <%= form.text_field :content, placeholder: "Task name", class: "w-full border-0 focus:ring-0 p-0 text-sm font-semibold text-[#25221E] placeholder-gray-400 bg-transparent outline-none", autofocus: true, required: true %>

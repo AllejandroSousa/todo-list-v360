@@ -2,12 +2,41 @@
   <%= turbo_stream.replace dom_id(@task) do %>
     <div id="<%= dom_id(@task) %>" class="hidden"></div>
   <% end %>
+  
+  <% if @task.parent_id.present? %>
+    <%= turbo_stream.replace "completed_subtasks_container_#{@task.parent_id}" do %>
+      <% completed_subtasks = @task.parent.subtasks.where.not(completed_at: nil).order(completed_at: :desc) %>
+      <div class="mb-8 <%= 'hidden' if completed_subtasks.empty? %>" id="completed_subtasks_container_<%= @task.parent.id %>">
+         <div class="font-bold text-gray-900 mb-4 mt-6">Completed sub-tasks</div>
+         <div class="space-y-0 opacity-60" id="task_<%= @task.parent.id %>_completed_subtasks">
+           <% completed_subtasks.each do |subtask| %>
+             <%= render partial: "tasks/task", locals: { task: subtask } %>
+           <% end %>
+         </div>
+      </div>
+    <% end %>
+    
+    <%= turbo_stream.replace "task_#{@task.parent_id}_subtasks" do %>
+      <div class="space-y-0 mb-2" id="task_<%= @task.parent_id %>_subtasks">
+        <% @task.parent.subtasks.where(completed_at: nil).order(created_at: :asc).each do |subtask| %>
+          <%= render partial: "tasks/task", locals: { task: subtask } %>
+        <% end %>
+      </div>
+    <% end %>
+
+    <%= turbo_stream.replace dom_id(@task.parent), partial: "tasks/task", locals: { task: @task.parent } rescue nil %>
+  <% end %>
+
   <%= turbo_stream.append "flash_messages", partial: "shared/toast", locals: { message: "1 task completed", action_name: "Undo", action_url: task_path(@task, task: { completed_at: "" }), method: :patch } %>
 <% else %>
   <%= turbo_stream.replace @task, partial: "tasks/task", locals: { task: @task } rescue nil %>
   
+  <% if @task.parent_id.present? %>
+    <%= turbo_stream.replace dom_id(@task.parent), partial: "tasks/task", locals: { task: @task.parent } rescue nil %>
+  <% end %>
+  
   <% if params[:context] == "modal" %>
-    <%= turbo_stream.replace "task_#{@task.id}_inline_edit", partial: "tasks/inline_edit", locals: { task: @task } %>
+    <%= render template: "tasks/show", formats: [:turbo_stream] %>
   <% end %>
 
   <%= turbo_stream.update "flash_messages", "" %>
