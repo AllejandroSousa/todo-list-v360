@@ -16,16 +16,23 @@
   <div class="group flex items-start py-2.5 cursor-pointer border-b border-gray-200 transition-colors duration-200">
     <!-- Checkbox (Form) -->
     <%= form_with(model: task, data: { turbo_stream: true }, class: "flex-shrink-0 mr-3 mt-0.5 relative z-10") do |f| %>
-      <%= f.hidden_field :completed_at, value: Time.current %>
-      <button type="submit" class="group/checkbox w-5 h-5 rounded-full border focus:outline-none focus:ring-2 focus:ring-red-500 flex items-center justify-center transition-colors <%= priority_classes %>">
-        <!-- SVG tick appears on hover -->
-        <svg class="w-3.5 h-3.5 opacity-0 group-hover/checkbox:opacity-100 transition-opacity <%= tick_color %>" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
-      </button>
+      <% if task.completed_at.present? %>
+        <%= f.hidden_field :completed_at, value: "" %>
+        <button type="submit" class="group/checkbox w-5 h-5 rounded-full border border-transparent bg-gray-200 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-400 flex items-center justify-center transition-colors">
+          <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+        </button>
+      <% else %>
+        <%= f.hidden_field :completed_at, value: Time.current %>
+        <button type="submit" class="group/checkbox w-5 h-5 rounded-full border focus:outline-none focus:ring-2 focus:ring-red-500 flex items-center justify-center transition-colors <%= priority_classes %>">
+          <!-- SVG tick appears on hover -->
+          <svg class="w-3.5 h-3.5 opacity-0 group-hover/checkbox:opacity-100 transition-opacity <%= tick_color %>" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+        </button>
+      <% end %>
     <% end %>
     
     <!-- Task Content -->
     <%= button_to task_path(task), method: :get, form: { data: { turbo_stream: true } }, form_class: "flex-1 min-w-0 block", class: "w-full text-left bg-transparent border-none cursor-pointer p-0 focus:outline-none min-w-0", data: { action: "click->modal#openDetail" } do %>
-      <div class="text-sm text-gray-900 leading-snug break-all whitespace-normal min-w-0"><%= task.content %></div>
+      <div class="text-sm <%= task.completed_at.present? ? 'text-gray-500 line-through' : 'text-gray-900' %> leading-snug break-all whitespace-normal min-w-0"><%= task.content %></div>
       <% if task.description.present? %>
         <div class="text-xs text-gray-500 mt-1 line-clamp-1"><%= task.description %></div>
       <% end %>

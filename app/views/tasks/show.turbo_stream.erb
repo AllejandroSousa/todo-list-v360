@@ -68,16 +68,24 @@
         <div class="flex items-start">
           <!-- Checkbox -->
           <%= form_with(model: @task, data: { turbo_stream: true }, class: "flex-shrink-0 mr-3 mt-1") do |f| %>
-            <%= f.hidden_field :completed_at, value: Time.current %>
-            <% priority_class = case @task.priority
-                                when 1 then "border-[#E34432] bg-[#E34432]/10 hover:bg-[#E34432]/20"
-                                when 2 then "border-[#F29F05] bg-[#F29F05]/10 hover:bg-[#F29F05]/20"
-                                when 3 then "border-[#246FE0] bg-[#246FE0]/10 hover:bg-[#246FE0]/20"
-                                else "border-gray-300 hover:bg-gray-200"
-                                end %>
-            <button type="submit" class="w-5 h-5 rounded-full border focus:outline-none focus:ring-2 focus:ring-red-500 flex items-center justify-center transition-colors <%= priority_class %>">
-              <svg class="w-3.5 h-3.5 opacity-0 hover:opacity-100 text-current" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
-            </button>
+            <%= hidden_field_tag :context, "modal" %>
+            <% if @task.completed_at.present? %>
+              <%= f.hidden_field :completed_at, value: "" %>
+              <button type="submit" class="w-5 h-5 rounded-full border border-transparent bg-gray-200 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-400 flex items-center justify-center transition-colors">
+                <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+              </button>
+            <% else %>
+              <%= f.hidden_field :completed_at, value: Time.current %>
+              <% priority_class = case @task.priority
+                                  when 1 then "border-[#E34432] bg-[#E34432]/10 hover:bg-[#E34432]/20"
+                                  when 2 then "border-[#F29F05] bg-[#F29F05]/10 hover:bg-[#F29F05]/20"
+                                  when 3 then "border-[#246FE0] bg-[#246FE0]/10 hover:bg-[#246FE0]/20"
+                                  else "border-gray-300 hover:bg-gray-200"
+                                  end %>
+              <button type="submit" class="w-5 h-5 rounded-full border focus:outline-none focus:ring-2 focus:ring-red-500 flex items-center justify-center transition-colors <%= priority_class %>">
+                <svg class="w-3.5 h-3.5 opacity-0 hover:opacity-100 text-current" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+              </button>
+            <% end %>
           <% end %>
 
           <!-- Title and Description -->

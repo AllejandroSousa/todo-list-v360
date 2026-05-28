@@ -28,6 +28,10 @@
   <% end %>
 
   <%= turbo_stream.append "flash_messages", partial: "shared/toast", locals: { message: "1 task completed", action_name: "Undo", action_url: task_path(@task, task: { completed_at: "" }), method: :patch } %>
+
+  <% if params[:context] == "modal" %>
+    <%= render template: "tasks/show", formats: [:turbo_stream] %>
+  <% end %>
 <% else %>
   <%= turbo_stream.replace @task, partial: "tasks/task", locals: { task: @task } rescue nil %>
   

@@ -2,7 +2,7 @@
   <div class="flex-1 min-w-0" data-controller="inline-edit" data-action="keydown.esc->inline-edit#cancel">
     <!-- Display Mode -->
     <div data-inline-edit-target="display" data-action="click->inline-edit#edit" class="cursor-text group">
-      <h2 class="text-xl font-bold text-gray-900 leading-snug p-1.5 -ml-1.5 rounded hover:bg-gray-100 transition-colors">
+      <h2 class="text-xl font-bold <%= task.completed_at.present? ? 'text-gray-500 line-through' : 'text-gray-900' %> leading-snug p-1.5 -ml-1.5 rounded hover:bg-gray-100 transition-colors">
         <%= task.content %>
       </h2>
       <div class="text-sm mt-1 p-1.5 -ml-1.5 rounded hover:bg-gray-100 transition-colors <%= task.description.present? ? 'text-gray-600 whitespace-pre-wrap' : 'text-gray-400' %>"><%= task.description.presence || "Description" %></div>
