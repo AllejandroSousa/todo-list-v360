@@ -23,14 +23,20 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/airbnb.css">
     <%= javascript_importmap_tags %>
+    <meta name="current-user-theme" content="<%= current_user&.theme || 'light' %>">
     <script>
       (function() {
-        const theme = "<%= current_user&.theme || 'light' %>";
-        if (theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
+        function applyTheme() {
+          const meta = document.querySelector('meta[name="current-user-theme"]');
+          const theme = meta ? (meta.getAttribute("content") || "light") : "light";
+          if (theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
         }
+        applyTheme();
+        document.addEventListener("turbo:load", applyTheme);
       })();
     </script>
   </head>
