@@ -1,0 +1,12 @@
+<%= turbo_stream.remove dom_id(@task) %>
+
+<%= turbo_stream.append "global_task_detail_header" do %>
+  <script>
+    (function() {
+      const modal = document.querySelector('[data-modal-target="detailContainer"]');
+      if (modal) {
+        modal.classList.add("hidden");
+      }
+    })();
+  </script>
+<% end %>

@@ -1,0 +1,39 @@
+<div class="flex items-center justify-between mb-8">
+  <div class="flex items-center space-x-2">
+    <svg class="w-6 h-6" style="color: <%= @label.color.presence || '#808080' %>;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
+    <h1 class="text-2xl font-bold text-gray-900"><%= @label.name %></h1>
+  </div>
+</div>
+
+<div class="" id="tasks_list">
+  <% @tasks.each do |task| %>
+    <%= render partial: 'tasks/task', locals: { task: task } %>
+  <% end %>
+
+  <% if @tasks.empty? %>
+    <!-- Empty State -->
+    <div class="text-center py-16" id="empty_state">
+      <div class="mx-auto w-48 h-32 bg-gray-50 rounded-xl mb-4 flex items-center justify-center">
+        <svg class="w-12 h-12 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path></svg>
+      </div>
+      <h3 class="text-sm font-semibold text-gray-900 mb-1">No tasks for this label</h3>
+      <p class="text-sm text-gray-500 mb-6 max-w-sm mx-auto">Keep your tasks organized by adding this label to new tasks.</p>
+    </div>
+  <% end %>
+</div>
+
+<!-- Add Task Area -->
+<div data-controller="toggle" class="mt-2">
+  <button data-action="toggle#toggle" data-toggle-target="toggleable" class="group flex items-center space-x-2 text-gray-500 hover:text-red-600 px-2 py-3 w-full text-left">
+    <div class="flex items-center justify-center w-5 h-5 rounded-full text-red-600 group-hover:bg-red-600 group-hover:text-white transition-colors mr-1">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+    </div>
+    <span class="text-sm">Add task</span>
+  </button>
+  
+  <div data-toggle-target="toggleable" class="hidden mt-2">
+    <%= turbo_frame_tag "new_task_form" do %>
+      <%= render partial: "tasks/form", locals: { task: Task.new, label_id: @label.id } %>
+    <% end %>
+  </div>
+</div>

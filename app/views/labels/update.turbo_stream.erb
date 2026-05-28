@@ -1,0 +1,4 @@
+<%= turbo_stream.replace @label do %>
+  <%= render partial: "labels/label", locals: { label: @label } %>
+<% end %>
+<%= turbo_stream.append "flash_messages", partial: "shared/toast", locals: { message: "Label #{@label.name} updated." } %>

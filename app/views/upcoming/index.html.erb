@@ -41,14 +41,14 @@
                     end
       %>
       
-      <div id="day_block_<%= date.strftime('%Y-%m-%d') %>" class="relative group scroll-mt-24">
+      <div id="day_block_<%= date.strftime('%Y-%m-%d') %>" class="relative scroll-mt-24">
         <!-- Day Header -->
         <div class="flex items-center space-x-2 mb-3 border-b border-gray-100 pb-2">
           <span class="text-sm font-bold text-gray-900"><%= date.strftime("%d %b") %> ‧ <%= day_title %></span>
         </div>
 
         <!-- Tasks List -->
-        <ul id="upcoming_tasks_<%= date.strftime('%Y-%m-%d') %>" class="space-y-1">
+        <ul id="upcoming_tasks_<%= date.strftime('%Y-%m-%d') %>" class="">
           <% tasks_for_day.each do |task| %>
             <%= render partial: "tasks/task", locals: { task: task } %>
           <% end %>

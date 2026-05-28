@@ -13,45 +13,63 @@
                  else "text-gray-500"
                  end
   %>
-  <div class="group flex items-start px-2 py-3 hover:bg-gray-50 rounded-lg cursor-pointer border-b border-gray-100 last:border-0 transition-colors duration-200">
+  <div class="group flex items-start py-2.5 cursor-pointer border-b border-gray-200 transition-colors duration-200">
     <!-- Checkbox (Form) -->
-    <%= form_with(model: task, data: { turbo_stream: true }, class: "flex-shrink-0 mr-3 mt-0.5") do |f| %>
+    <%= form_with(model: task, data: { turbo_stream: true }, class: "flex-shrink-0 mr-3 mt-0.5 relative z-10") do |f| %>
       <%= f.hidden_field :completed_at, value: Time.current %>
-      <button type="submit" class="w-5 h-5 rounded-full border focus:outline-none focus:ring-2 focus:ring-red-500 flex items-center justify-center transition-colors <%= priority_classes %>">
+      <button type="submit" class="group/checkbox w-5 h-5 rounded-full border focus:outline-none focus:ring-2 focus:ring-red-500 flex items-center justify-center transition-colors <%= priority_classes %>">
         <!-- SVG tick appears on hover -->
-        <svg class="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity <%= tick_color %>" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+        <svg class="w-3.5 h-3.5 opacity-0 group-hover/checkbox:opacity-100 transition-opacity <%= tick_color %>" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
       </button>
     <% end %>
     
     <!-- Task Content -->
-    <div class="flex-1 min-w-0">
-      <p class="text-sm text-gray-900 leading-snug"><%= task.content %></p>
+    <%= button_to task_path(task), method: :get, form: { data: { turbo_stream: true } }, form_class: "flex-1 min-w-0 block", class: "w-full text-left bg-transparent border-none cursor-pointer p-0 focus:outline-none", data: { action: "click->modal#openDetail" } do %>
+      <div class="text-sm text-gray-900 leading-snug"><%= task.content %></div>
       <% if task.description.present? %>
-        <p class="text-xs text-gray-500 mt-1 line-clamp-1"><%= task.description %></p>
-      <% end %>
-    </div>
-
-    <!-- Meta -->
-    <div class="flex-shrink-0 flex items-center space-x-2">
-      <!-- Date Indicator -->
-      <% if task.due_date %>
-        <span class="text-xs flex items-center <%= task.due_date < Date.today ? 'text-[#E34432]' : (task.due_date == Date.today ? 'text-[#058527]' : 'text-gray-500') %>">
-          <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-          <%= task.due_date.strftime("%b %d") %>
-        </span>
+        <div class="text-xs text-gray-500 mt-1 line-clamp-1"><%= task.description %></div>
       <% end %>
       
-      <!-- Project/Inbox Indicator (Shows on hover) -->
-      <div class="opacity-0 group-hover:opacity-100 transition-opacity flex items-center">
-        <% if task.project %>
-          <span class="text-[11px] text-gray-500 flex items-center">
-            <%= task.project.name %>
-            <span class="w-1.5 h-1.5 rounded-full ml-1" style="background-color: <%= task.project.color %>;"></span>
+      <!-- Metadata (Date, Project, Labels) -->
+      <div class="flex flex-wrap items-center gap-3 mt-1.5">
+        <% if task.due_date %>
+          <span class="text-xs flex items-center <%= task.due_date < Date.today ? 'text-[#E34432]' : (task.due_date == Date.today ? 'text-[#058527]' : 'text-gray-500') %>">
+            <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            <%= task.due_date.strftime("%b %d") %>
           </span>
-        <% else %>
-           <span class="text-[11px] text-gray-400">Inbox</span>
         <% end %>
+
+        <% if task.labels.any? %>
+          <div class="flex flex-wrap gap-2">
+            <% task.labels.each do |label| %>
+              <span class="inline-flex items-center space-x-0.5 text-[11px] font-medium text-gray-600">
+                <svg class="w-3 h-3" style="color: <%= label.color.presence || '#808080' %>;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
+                <span><%= label.name %></span>
+              </span>
+            <% end %>
+          </div>
+        <% end %>
+
+        <!-- Project/Inbox Indicator -->
+        <div class="flex items-center hidden md:flex">
+          <% if task.project %>
+            <span class="text-[11px] text-gray-500 flex items-center">
+              <%= task.project.name %>
+              <span class="w-1.5 h-1.5 rounded-full ml-1" style="background-color: <%= task.project.color %>;"></span>
+            </span>
+          <% else %>
+             <span class="text-[11px] text-gray-400">Inbox</span>
+          <% end %>
+        </div>
       </div>
+    <% end %>
+
+    <!-- Meta / Actions -->
+    <div class="flex-shrink-0 flex items-center space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
+      <!-- Edit Icon -->
+      <%= link_to edit_task_path(task, format: :turbo_stream), data: { action: "click->modal#open" }, class: "p-1 text-gray-400 hover:text-gray-700 hover:bg-gray-200 rounded transition-all cursor-pointer" do %>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+      <% end %>
     </div>
   </div>
 <% end %>

@@ -7,4 +7,5 @@ class User < ApplicationRecord
   has_many :projects, dependent: :destroy
   has_many :labels, dependent: :destroy
   has_many :tasks, dependent: :destroy
+  has_many :filters, dependent: :destroy
 end

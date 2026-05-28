@@ -7,13 +7,15 @@ export default class extends Controller {
     "actualDateInput", "dateInput", "dateLabel", "dateMenu", "calendarContainer", "dateButton", "dateIcon", "clearDateBtn",
     "shortcutTodayLabel", "shortcutTomorrowLabel", "shortcutNextWeekLabel",
     "priorityInput", "priorityIcon", "priorityMenu", 
-    "projectLabel", "projectMenu", "projectIconContainer", "projectHiddenInput"
+    "projectLabel", "projectMenu", "projectIconContainer", "projectHiddenInput",
+    "labelMenu", "labelBadge", "labelIcon"
   ]
 
   connect() {
     this.initFlatpickr()
     this.updateDateDisplay()
     this.updatePriorityDisplay()
+    this.updateLabels()
     
     if (this.hasProjectHiddenInputTarget && this.projectHiddenInputTarget.value) {
       const btn = this.element.querySelector(`[data-project-id="${this.projectHiddenInputTarget.value}"]`)
@@ -149,6 +151,35 @@ export default class extends Controller {
     }
   }
 
+  // --- Label Menu ---
+  toggleLabelMenu(e) {
+    if (e) e.preventDefault()
+    if (this.hasLabelMenuTarget) this.labelMenuTarget.classList.toggle("hidden")
+    if (this.hasDateMenuTarget) this.dateMenuTarget.classList.add("hidden")
+    if (this.hasPriorityMenuTarget) this.priorityMenuTarget.classList.add("hidden")
+    if (this.hasProjectMenuTarget) this.projectMenuTarget.classList.add("hidden")
+  }
+
+  updateLabels(e) {
+    // When checkboxes change, we can update the badge to show count if > 0
+    if (this.hasLabelBadgeTarget) {
+      const checkedBoxes = Array.from(this.labelMenuTarget.querySelectorAll('input[type="checkbox"]:checked'))
+      const count = checkedBoxes.length
+      
+      if (count > 0) {
+        this.labelBadgeTarget.textContent = `${count} label${count > 1 ? 's' : ''}`
+        this.labelBadgeTarget.classList.add("text-[#dc4c3e]", "font-bold")
+        this.labelBadgeTarget.classList.remove("text-gray-500", "font-medium")
+        if (this.hasLabelIconTarget) this.labelIconTarget.classList.replace("text-gray-400", "text-[#dc4c3e]")
+      } else {
+        this.labelBadgeTarget.textContent = "Labels"
+        this.labelBadgeTarget.classList.remove("text-[#dc4c3e]", "font-bold")
+        this.labelBadgeTarget.classList.add("text-gray-500", "font-medium")
+        if (this.hasLabelIconTarget) this.labelIconTarget.classList.replace("text-[#dc4c3e]", "text-gray-400")
+      }
+    }
+  }
+
   // --- Project Menu ---
   toggleProjectMenu(e) {
     if (e) e.preventDefault()
@@ -197,6 +228,9 @@ export default class extends Controller {
     }
     if (this.hasDateMenuTarget && !this.element.contains(e.target)) {
       this.dateMenuTarget.classList.add("hidden")
+    }
+    if (this.hasLabelMenuTarget && !this.element.contains(e.target)) {
+      this.labelMenuTarget.classList.add("hidden")
     }
   }
 }

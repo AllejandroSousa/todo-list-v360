@@ -1,0 +1,9 @@
+<%= turbo_stream.replace "global_modal_title" do %>
+  <h3 id="global_modal_title" class="text-lg font-bold text-gray-900">Edit task</h3>
+<% end %>
+
+<%= turbo_stream.replace "global_new_task_form" do %>
+  <%= turbo_frame_tag "global_new_task_form" do %>
+    <%= render partial: "tasks/form", locals: { task: @task, due_date: @task.due_date, project_id: @task.project_id, extra_form_actions: "turbo:submit-end->modal#closeOnSuccess", cancel_action: "modal#close" } %>
+  <% end %>
+<% end %>

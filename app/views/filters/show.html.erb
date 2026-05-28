@@ -1,0 +1,33 @@
+<div class="max-w-3xl mx-auto pb-20">
+  <div class="mb-8 border-b border-gray-100 pb-4">
+    <div class="flex items-center space-x-3 mb-2">
+      <h1 class="text-2xl font-bold text-gray-900"><%= @filter.name %></h1>
+      <span class="w-3 h-3 rounded-full" style="background-color: <%= @filter.color %>;"></span>
+    </div>
+    <div class="flex items-center text-sm text-gray-500">
+      <span class="font-medium mr-2">Query:</span>
+      <code class="bg-gray-100 px-1.5 py-0.5 rounded text-gray-700 text-xs"><%= @filter.query %></code>
+    </div>
+  </div>
+
+  <div class="mb-6">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-sm font-bold text-gray-900">Tasks</h2>
+      <span class="text-xs text-gray-500"><%= @tasks.count %> <%= "task".pluralize(@tasks.count) %></span>
+    </div>
+    
+    <% if @tasks.any? %>
+      <div id="filter_tasks" class="space-y-1">
+        <% @tasks.each do |task| %>
+          <%= render partial: "tasks/task", locals: { task: task } %>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="text-center py-12">
+        <svg class="mx-auto h-12 w-12 text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
+        <h3 class="text-sm font-medium text-gray-900">No tasks match this filter</h3>
+        <p class="mt-1 text-sm text-gray-500">Try adjusting your query or add new tasks that match it.</p>
+      </div>
+    <% end %>
+  </div>
+</div>

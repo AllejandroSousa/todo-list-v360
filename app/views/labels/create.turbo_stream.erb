@@ -1,0 +1,7 @@
+<%= turbo_stream.append "labels_list", partial: "labels/label", locals: { label: @label } %>
+<%= turbo_stream.replace "new_label_form" do %>
+  <%= turbo_frame_tag "new_label_form" do %>
+    <%= render partial: "labels/form", locals: { label: Label.new } %>
+  <% end %>
+<% end %>
+<%= turbo_stream.append "flash_messages", partial: "shared/toast", locals: { message: "Label #{@label.name} created." } %>

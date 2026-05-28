@@ -1,0 +1,169 @@
+<% breadcrumb = @task.project ? @task.project.name : "Inbox" %>
+<%= turbo_stream.update "global_task_detail_header" do %>
+  <!-- Left Side: Breadcrumb -->
+  <div class="flex items-center text-[13px] text-gray-500 font-medium space-x-2">
+    <% if @task.project %>
+      <span class="w-1.5 h-1.5 rounded-full" style="background-color: <%= @task.project.color %>;"></span>
+    <% else %>
+      <svg class="w-3.5 h-3.5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path></svg>
+    <% end %>
+    <span><%= breadcrumb %></span>
+  </div>
+
+  <!-- Right Side: Actions -->
+  <div class="flex items-center space-x-1" data-controller="task-nav toggle">
+    <!-- Nav arrows (Stimulus will handle finding prev/next task in DOM) -->
+    <button data-action="click->task-nav#prev" data-task-id="<%= @task.id %>" class="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors" title="Previous task">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg>
+    </button>
+    <button data-action="click->task-nav#next" data-task-id="<%= @task.id %>" class="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors" title="Next task">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+    </button>
+    
+    <!-- 3 Dots Menu -->
+    <div class="relative">
+      <button data-action="click->toggle#toggle" class="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors ml-1" title="More actions">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path></svg>
+      </button>
+      
+      <!-- Dropdown -->
+      <div data-toggle-target="toggleable" class="hidden absolute right-0 mt-1 w-56 bg-white border border-gray-100 rounded-lg shadow-xl z-50 py-1">
+        <div class="px-4 py-2 text-xs text-gray-400 border-b border-gray-100">
+          Added on <%= @task.created_at.strftime("%b %d") %> &middot; <%= @task.created_at.strftime("%I:%M %p") %>
+        </div>
+        <%= button_to duplicate_task_path(@task), method: :post, form_class: "block", class: "w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center" do %>
+          <svg class="w-4 h-4 mr-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg>
+          Duplicate
+        <% end %>
+        <button data-controller="clipboard" data-action="clipboard#copy" data-clipboard-text="<%= task_url(@task) %>" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center">
+          <svg class="w-4 h-4 mr-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+          Copy link to task
+        </button>
+        <%= link_to activity_task_path(@task), data: { turbo_stream: true }, class: "w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center border-b border-gray-100" do %>
+          <svg class="w-4 h-4 mr-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+          View activity
+        <% end %>
+        <%= button_to task_path(@task), method: :delete, data: { turbo_confirm: "Are you sure you want to delete this task?" }, form_class: "block", class: "w-full text-left px-4 py-2 text-sm text-[#dc4c3e] hover:bg-red-50 flex items-center" do %>
+          <svg class="w-4 h-4 mr-3 text-[#dc4c3e]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+          Delete
+        <% end %>
+      </div>
+    </div>
+    
+    <!-- Divider -->
+    <div class="h-4 w-px bg-gray-200 mx-1"></div>
+
+    <!-- Close button -->
+    <button data-action="modal#closeDetail" class="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors ml-1" title="Close">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+    </button>
+  </div>
+<% end %>
+
+<%= turbo_stream.update "global_task_detail_content" do %>
+  <div class="flex flex-col md:flex-row h-full">
+    <!-- Left Column (Main Content) -->
+    <div class="flex-1 p-6 md:border-r border-gray-100 overflow-y-auto">
+      <div class="mb-6">
+        <div class="flex items-start">
+          <!-- Checkbox -->
+          <%= form_with(model: @task, data: { turbo_stream: true }, class: "flex-shrink-0 mr-3 mt-1") do |f| %>
+            <%= f.hidden_field :completed_at, value: Time.current %>
+            <% priority_class = case @task.priority
+                                when 1 then "border-[#E34432] bg-[#E34432]/10 hover:bg-[#E34432]/20"
+                                when 2 then "border-[#F29F05] bg-[#F29F05]/10 hover:bg-[#F29F05]/20"
+                                when 3 then "border-[#246FE0] bg-[#246FE0]/10 hover:bg-[#246FE0]/20"
+                                else "border-gray-300 hover:bg-gray-200"
+                                end %>
+            <button type="submit" class="w-5 h-5 rounded-full border focus:outline-none focus:ring-2 focus:ring-red-500 flex items-center justify-center transition-colors <%= priority_class %>">
+              <svg class="w-3.5 h-3.5 opacity-0 hover:opacity-100 text-current" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+            </button>
+          <% end %>
+
+          <!-- Title and Description -->
+          <div class="flex-1 min-w-0">
+            <h2 class="text-xl font-bold text-gray-900 leading-snug"><%= @task.content %></h2>
+            <% if @task.description.present? %>
+              <p class="text-sm text-gray-600 mt-2 whitespace-pre-wrap"><%= @task.description %></p>
+            <% end %>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Sub-tasks / Comments Placeholder -->
+      <div class="mt-8 pt-6 border-t border-gray-100">
+        <div class="flex items-center text-gray-500 text-sm font-medium mb-4 cursor-pointer hover:text-gray-900">
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          Add sub-task
+        </div>
+        
+        <div class="flex items-center mt-6">
+          <div class="w-8 h-8 rounded-full bg-[#dc4c3e] text-white flex items-center justify-center font-bold text-xs mr-3"><%= current_user.email.first.upcase %></div>
+          <div class="flex-1 border border-gray-200 rounded-full px-4 py-2 text-sm text-gray-400">Comment</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column (Metadata) -->
+    <div class="w-full md:w-64 bg-gray-50/50 p-6 overflow-y-auto">
+      <div class="space-y-6">
+        
+        <!-- Project -->
+        <div>
+          <h4 class="text-xs font-semibold text-gray-500 mb-2">Project</h4>
+          <div class="text-sm text-gray-900 flex items-center">
+            <% if @task.project %>
+              <span class="w-2 h-2 rounded-full mr-2" style="background-color: <%= @task.project.color %>;"></span>
+              <%= @task.project.name %>
+            <% else %>
+              <svg class="w-4 h-4 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path></svg>
+              Inbox
+            <% end %>
+          </div>
+        </div>
+        
+        <!-- Date -->
+        <div>
+          <h4 class="text-xs font-semibold text-gray-500 mb-2">Due date</h4>
+          <div class="text-sm text-gray-900 flex items-center">
+            <svg class="w-4 h-4 mr-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            <%= @task.due_date ? @task.due_date.strftime("%b %d") : "No date" %>
+          </div>
+        </div>
+
+        <!-- Priority -->
+        <div>
+          <h4 class="text-xs font-semibold text-gray-500 mb-2">Priority</h4>
+          <div class="text-sm text-gray-900 flex items-center">
+            <% tick_color = case @task.priority
+                            when 1 then "text-[#E34432]"
+                            when 2 then "text-[#F29F05]"
+                            when 3 then "text-[#246FE0]"
+                            else "text-gray-400"
+                            end %>
+            <svg class="w-4 h-4 mr-2 <%= tick_color %>" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path></svg>
+            <%= @task.priority == 4 ? "Priority 4" : "Priority #{@task.priority}" %>
+          </div>
+        </div>
+
+        <!-- Labels -->
+        <div>
+          <h4 class="text-xs font-semibold text-gray-500 mb-2">Labels</h4>
+          <% if @task.labels.any? %>
+            <div class="flex flex-wrap gap-2">
+              <% @task.labels.each do |label| %>
+                <span class="inline-flex items-center space-x-1 px-2 py-1 rounded bg-gray-100 text-[12px] font-medium text-gray-700">
+                  <span class="w-2 h-2 rounded-full" style="background-color: <%= label.color %>;"></span>
+                  <span><%= label.name %></span>
+                </span>
+              <% end %>
+            </div>
+          <% else %>
+            <span class="text-sm text-gray-400">None</span>
+          <% end %>
+        </div>
+
+      </div>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,49 @@
+<%= form_with(model: filter, class: "flex flex-col gap-4", id: dom_id(filter, :form)) do |f| %>
+  <div class="flex items-center justify-between">
+    <h3 class="text-sm font-bold text-gray-900"><%= filter.persisted? ? "Edit filter" : "Add filter" %></h3>
+    <%= link_to "/help/filters", target: "_blank", class: "text-gray-400 hover:text-gray-600", title: "Help with filter queries" do %>
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+    <% end %>
+  </div>
+
+  <% if filter.errors.any? %>
+    <div class="bg-red-50 text-red-600 p-2 rounded-lg text-xs">
+      <%= filter.errors.full_messages.to_sentence %>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :name, class: "block text-xs font-semibold text-gray-700 mb-1" %>
+    <%= f.text_field :name, class: "w-full border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-1 focus:border-[#dc4c3e] focus:ring-[#dc4c3e]", placeholder: "e.g. Work tasks", autocomplete: "off" %>
+  </div>
+
+  <div>
+    <%= f.label :color, class: "block text-xs font-semibold text-gray-700 mb-1" %>
+    <div class="flex space-x-2">
+      <% ["#E34432", "#F29F05", "#246FE0", "#058527", "#808080"].each do |color| %>
+        <label class="cursor-pointer relative group">
+          <%= f.radio_button :color, color, class: "peer sr-only" %>
+          <div class="w-6 h-6 rounded-full flex items-center justify-center transition-transform peer-checked:scale-110 peer-checked:ring-2 peer-checked:ring-offset-1" style="background-color: <%= color %>; --tw-ring-color: <%= color %>">
+            <svg class="w-3.5 h-3.5 text-white opacity-0 peer-checked:opacity-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+          </div>
+        </label>
+      <% end %>
+    </div>
+  </div>
+  
+  <div class="flex items-center space-x-2">
+    <%= f.check_box :is_favorite, class: "rounded border-gray-300 text-[#dc4c3e] focus:ring-[#dc4c3e]" %>
+    <%= f.label :is_favorite, "Add to favorites", class: "text-sm text-gray-700 cursor-pointer" %>
+  </div>
+
+  <div>
+    <%= f.label :query, class: "block text-xs font-semibold text-gray-700 mb-1" %>
+    <%= f.text_field :query, class: "w-full border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-1 focus:border-[#dc4c3e] focus:ring-[#dc4c3e]", placeholder: "e.g. today & p1", autocomplete: "off" %>
+    <p class="text-[11px] text-gray-500 mt-1">Queries let you find tasks by due date, priority, or label.</p>
+  </div>
+
+  <div class="flex justify-end space-x-2 mt-2">
+    <button type="button" data-action="toggle#toggle" class="px-3 py-1.5 text-sm font-semibold text-gray-600 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer">Cancel</button>
+    <%= f.submit filter.persisted? ? "Save" : "Add", class: "px-3 py-1.5 text-sm font-semibold text-white bg-[#dc4c3e] hover:bg-[#c53727] rounded-lg transition-colors cursor-pointer" %>
+  </div>
+<% end %>

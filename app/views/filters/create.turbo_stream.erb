@@ -1,0 +1,7 @@
+<%= turbo_stream.append "filters_list", partial: "filters/filter", locals: { filter: @filter } %>
+<%= turbo_stream.replace "new_filter_form" do %>
+  <%= turbo_frame_tag "new_filter_form" do %>
+    <%= render partial: "filters/form", locals: { filter: Filter.new } %>
+  <% end %>
+<% end %>
+<%= turbo_stream.remove "no-filters-msg" rescue nil %>

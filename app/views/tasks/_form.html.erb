@@ -169,11 +169,28 @@
       </div>
     </div>
 
-    <!-- Labels Button (Mock for Phase 9) -->
-    <button type="button" title="Labels will be added in Phase 9" class="flex items-center space-x-1 px-2.5 py-1 rounded-md border border-gray-200 text-gray-500 hover:bg-gray-50 cursor-pointer transition-colors opacity-60">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
-      <span class="text-xs font-medium">Labels</span>
-    </button>
+    <!-- Labels Dropdown -->
+    <div class="relative">
+      <button type="button" data-action="click->task-form#toggleLabelMenu" class="flex items-center space-x-1 px-2.5 py-1 rounded-md border border-gray-200 text-gray-500 hover:bg-gray-50 cursor-pointer transition-colors">
+        <svg class="w-4 h-4 text-gray-400 transition-colors" data-task-form-target="labelIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
+        <span class="text-xs font-medium" data-task-form-target="labelBadge">Labels</span>
+      </button>
+      
+      <!-- Label Menu -->
+      <div data-task-form-target="labelMenu" class="hidden absolute top-full mt-1 left-0 w-56 bg-white border border-gray-200 rounded-lg shadow-lg py-1 z-20 max-h-48 overflow-y-auto">
+        <% if current_user.labels.empty? %>
+          <div class="px-3 py-2 text-xs text-gray-500 text-center">No labels found.</div>
+        <% else %>
+          <% current_user.labels.order(:name).each do |label| %>
+            <label class="flex items-center px-3 py-1.5 hover:bg-gray-50 cursor-pointer">
+              <input type="checkbox" name="task[label_ids][]" value="<%= label.id %>" <%= 'checked' if (local_assigns[:label_id] && label.id == local_assigns[:label_id]) || task.label_ids.include?(label.id) %> class="rounded border-gray-300 text-[#dc4c3e] focus:ring-[#dc4c3e]" data-action="change->task-form#updateLabels">
+              <svg class="w-4 h-4 ml-2 mr-2" style="color: <%= label.color.presence || '#808080' %>;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
+              <span class="text-[13px] font-medium text-gray-700 truncate"><%= label.name %></span>
+            </label>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
   </div>
   
   <!-- Footer (Matches Image 3 layout) -->

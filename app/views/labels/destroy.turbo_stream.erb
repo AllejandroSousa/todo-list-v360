@@ -1,0 +1,2 @@
+<%= turbo_stream.remove @label %>
+<%= turbo_stream.append "flash_messages", partial: "shared/toast", locals: { message: "Label deleted." } %>

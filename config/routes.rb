@@ -1,14 +1,26 @@
 Rails.application.routes.draw do
-  get "upcoming", to: "upcoming#index"
   devise_for :users
+
+  # Authenticated Dashboard Routes
+  get "inbox", to: "dashboard#inbox"
+  get "today", to: "dashboard#today"
+  get "upcoming", to: "upcoming#index"
+  get "filters-labels", to: "filters_labels#index", as: :filters_labels
+  get "settings", to: "settings#index"
+  get "help/filters", to: "help#filters"
+  resources :tasks, only: [:show, :new, :create, :update, :destroy, :edit] do
+    resources :comments, only: [:create, :destroy]
+    member do
+      get :activity
+      post :duplicate
+    end
+  end
+  resources :projects, only: [:show, :create, :update, :destroy]
+  resources :labels, only: [:create, :update, :destroy, :show]
+  resources :filters, only: [:create, :update, :destroy, :show]
 
   authenticated :user do
     root "dashboard#inbox", as: :authenticated_root
-    get "inbox", to: "dashboard#inbox"
-    get "today", to: "dashboard#today"
-    get "settings", to: "settings#index"
-    resources :tasks, only: [:create, :update, :destroy]
-    resources :projects, only: [:show, :create, :update, :destroy]
   end
 
   unauthenticated do

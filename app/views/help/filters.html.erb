@@ -1,0 +1,86 @@
+<div class="max-w-2xl mx-auto py-12 px-6">
+  <h1 class="text-3xl font-bold text-gray-900 mb-6">How to use Filters</h1>
+  
+  <p class="text-gray-600 mb-8 text-lg">
+    Filters allow you to create custom views of your tasks using a simple query language. 
+    You can combine different conditions to find exactly what you need.
+  </p>
+
+  <div class="space-y-8">
+    <section>
+      <h2 class="text-xl font-bold text-gray-900 mb-4 border-b border-gray-100 pb-2">Basic Queries</h2>
+      <div class="bg-white border border-gray-200 rounded-xl overflow-hidden">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-gray-50 border-b border-gray-200">
+            <tr>
+              <th class="px-4 py-3 font-semibold text-gray-700">Query</th>
+              <th class="px-4 py-3 font-semibold text-gray-700">What it finds</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            <tr>
+              <td class="px-4 py-3"><code class="text-red-600 bg-red-50 px-1.5 py-0.5 rounded">today</code></td>
+              <td class="px-4 py-3 text-gray-600">Tasks due today</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code class="text-red-600 bg-red-50 px-1.5 py-0.5 rounded">tomorrow</code></td>
+              <td class="px-4 py-3 text-gray-600">Tasks due tomorrow</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code class="text-red-600 bg-red-50 px-1.5 py-0.5 rounded">upcoming</code></td>
+              <td class="px-4 py-3 text-gray-600">Tasks due after today</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code class="text-red-600 bg-red-50 px-1.5 py-0.5 rounded">overdue</code></td>
+              <td class="px-4 py-3 text-gray-600">Tasks with past due dates</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code class="text-red-600 bg-red-50 px-1.5 py-0.5 rounded">p1</code>, <code class="text-red-600 bg-red-50 px-1.5 py-0.5 rounded">p2</code>, <code class="text-red-600 bg-red-50 px-1.5 py-0.5 rounded">p3</code>, <code class="text-red-600 bg-red-50 px-1.5 py-0.5 rounded">p4</code></td>
+              <td class="px-4 py-3 text-gray-600">Tasks with the specified priority</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code class="text-red-600 bg-red-50 px-1.5 py-0.5 rounded">inbox</code></td>
+              <td class="px-4 py-3 text-gray-600">Tasks that aren't assigned to any project</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code class="text-red-600 bg-red-50 px-1.5 py-0.5 rounded">@labelname</code></td>
+              <td class="px-4 py-3 text-gray-600">Tasks containing a specific label (e.g. <code>@work</code>)</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code class="text-red-600 bg-red-50 px-1.5 py-0.5 rounded">#projectname</code></td>
+              <td class="px-4 py-3 text-gray-600">Tasks belonging to a specific project</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3"><code class="text-red-600 bg-red-50 px-1.5 py-0.5 rounded">search term</code></td>
+              <td class="px-4 py-3 text-gray-600">Any text not matching the above will search within the task's title</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-xl font-bold text-gray-900 mb-4 border-b border-gray-100 pb-2">Combining Queries</h2>
+      <p class="text-gray-600 mb-4 text-sm">
+        You can combine multiple queries using <strong class="text-gray-900">&amp; (AND)</strong> and <strong class="text-gray-900">| (OR)</strong> operators.
+      </p>
+      
+      <div class="space-y-4">
+        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+          <div class="font-mono text-sm font-semibold text-gray-900 mb-1">today &amp; p1</div>
+          <p class="text-sm text-gray-600">Finds tasks that are both due today <strong>and</strong> have priority 1.</p>
+        </div>
+        
+        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+          <div class="font-mono text-sm font-semibold text-gray-900 mb-1">@work | @errands</div>
+          <p class="text-sm text-gray-600">Finds tasks that have <strong>either</strong> the @work label or the @errands label.</p>
+        </div>
+        
+        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+          <div class="font-mono text-sm font-semibold text-gray-900 mb-1">overdue &amp; #personal | today &amp; p1</div>
+          <p class="text-sm text-gray-600">Finds tasks that are overdue in the Personal project, <strong>or</strong> tasks that are due today with Priority 1.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
