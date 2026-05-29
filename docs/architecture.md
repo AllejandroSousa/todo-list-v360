@@ -1,7 +1,7 @@
-# Documentação Técnica e Arquitetura - Todoist Clone
+# Documentação Técnica e Arquitetura - Todo List V360
 
 ## 1. Visão Geral da Arquitetura
-A aplicação é um monolito construído com **Ruby on Rails** focado em produtividade e gerenciamento de tarefas, inspirado no Todoist. 
+A aplicação é um monolito construído com **Ruby on Rails** focado em produtividade e gerenciamento de tarefas. 
 Nossa filosofia central é: **Arquitetura Limpa, Código Idiomático e Simplicidade**.
 
 - **Backend:** Ruby on Rails (Padrão MVC)
