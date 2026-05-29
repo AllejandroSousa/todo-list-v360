@@ -5,7 +5,7 @@ RSpec.describe "Authentication", type: :request do
     it "renders the login page" do
       get new_user_session_path
       expect(response).to have_http_status(:success)
-      expect(response.body).to include("Log in")
+      expect(response.body).to include(I18n.t("auth.login.title"))
     end
   end
 
@@ -13,7 +13,7 @@ RSpec.describe "Authentication", type: :request do
     it "renders the registration page" do
       get new_user_registration_path
       expect(response).to have_http_status(:success)
-      expect(response.body).to include("Sign up")
+      expect(response.body).to include(I18n.t("auth.signup.title"))
     end
   end
 

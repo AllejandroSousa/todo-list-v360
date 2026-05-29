@@ -1,5 +1,5 @@
 <%= turbo_stream.replace "global_modal_title" do %>
-  <h3 id="global_modal_title" class="text-lg font-bold text-gray-900">Add new task</h3>
+  <h3 id="global_modal_title" class="text-lg font-bold text-gray-900"><%= t('sidebar.add_task') %></h3>
 <% end %>
 
 <%= turbo_stream.replace "global_new_task_form" do %>

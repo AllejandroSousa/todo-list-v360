@@ -1,6 +1,52 @@
 import { Controller } from "@hotwired/stimulus"
 import flatpickr from "flatpickr"
 
+const flatpickrLocales = {
+  "pt-BR": {
+    weekdays: {
+      shorthand: ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+      longhand: ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"]
+    },
+    months: {
+      shorthand: ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"],
+      longhand: ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"]
+    },
+    firstDayOfWeek: 0
+  },
+  "es": {
+    weekdays: {
+      shorthand: ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"],
+      longhand: ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"]
+    },
+    months: {
+      shorthand: ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
+      longhand: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"]
+    },
+    firstDayOfWeek: 1
+  }
+};
+
+const staticLabels = {
+  "pt-BR": {
+    date: "Data",
+    labels: "Etiquetas",
+    labelCountSingle: "etiqueta",
+    labelCountPlural: "etiquetas"
+  },
+  "es": {
+    date: "Fecha",
+    labels: "Etiquetas",
+    labelCountSingle: "etiqueta",
+    labelCountPlural: "etiquetas"
+  },
+  "en": {
+    date: "Date",
+    labels: "Labels",
+    labelCountSingle: "label",
+    labelCountPlural: "labels"
+  }
+};
+
 // Connects to data-controller="task-form"
 export default class extends Controller {
   static targets = [ 
@@ -25,9 +71,13 @@ export default class extends Controller {
 
   // --- Date Handling ---
   initFlatpickr() {
+    const locale = document.documentElement.lang || "pt-BR";
+    const fpLocale = flatpickrLocales[locale] || {};
+
     this.fp = flatpickr(this.dateInputTarget, {
       inline: true,
       minDate: "today",
+      locale: fpLocale,
       appendTo: this.calendarContainerTarget,
       onChange: (selectedDates, dateStr, instance) => {
         this.actualDateInputTarget.value = dateStr
@@ -49,9 +99,9 @@ export default class extends Controller {
     const nextWeek = new Date(today)
     nextWeek.setDate(nextWeek.getDate() + 7)
     
-    if (this.hasShortcutTodayLabelTarget) this.shortcutTodayLabelTarget.textContent = today.toLocaleDateString('en-US', { weekday: 'short' })
-    if (this.hasShortcutTomorrowLabelTarget) this.shortcutTomorrowLabelTarget.textContent = tomorrow.toLocaleDateString('en-US', { weekday: 'short' })
-    if (this.hasShortcutNextWeekLabelTarget) this.shortcutNextWeekLabelTarget.textContent = nextWeek.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
+    if (this.hasShortcutTodayLabelTarget) this.shortcutTodayLabelTarget.textContent = today.toLocaleDateString(locale, { weekday: 'short' })
+    if (this.hasShortcutTomorrowLabelTarget) this.shortcutTomorrowLabelTarget.textContent = tomorrow.toLocaleDateString(locale, { weekday: 'short' })
+    if (this.hasShortcutNextWeekLabelTarget) this.shortcutNextWeekLabelTarget.textContent = nextWeek.toLocaleDateString(locale, { weekday: 'short', month: 'short', day: 'numeric' })
   }
 
   toggleDateMenu(e) {
@@ -91,10 +141,12 @@ export default class extends Controller {
   }
 
   updateDateDisplay() {
+    const locale = document.documentElement.lang || "pt-BR";
+    const labels = staticLabels[locale] || staticLabels["pt-BR"];
     const dateStr = this.actualDateInputTarget.value
     if (dateStr) {
       const date = new Date(dateStr + "T12:00:00")
-      const formatted = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+      const formatted = date.toLocaleDateString(locale, { month: 'short', day: 'numeric' })
       this.dateLabelTarget.textContent = formatted
       
       // Active State Styles
@@ -104,7 +156,7 @@ export default class extends Controller {
       
       if (this.hasClearDateBtnTarget) this.clearDateBtnTarget.classList.remove("hidden")
     } else {
-      this.dateLabelTarget.textContent = "Date"
+      this.dateLabelTarget.textContent = labels.date
       
       // Inactive State Styles
       this.dateLabelTarget.classList.remove("text-[#E34432]", "font-bold")
@@ -163,16 +215,19 @@ export default class extends Controller {
   updateLabels(e) {
     // When checkboxes change, we can update the badge to show count if > 0
     if (this.hasLabelBadgeTarget) {
+      const locale = document.documentElement.lang || "pt-BR";
+      const labels = staticLabels[locale] || staticLabels["pt-BR"];
       const checkedBoxes = Array.from(this.labelMenuTarget.querySelectorAll('input[type="checkbox"]:checked'))
       const count = checkedBoxes.length
       
       if (count > 0) {
-        this.labelBadgeTarget.textContent = `${count} label${count > 1 ? 's' : ''}`
+        const word = count > 1 ? labels.labelCountPlural : labels.labelCountSingle;
+        this.labelBadgeTarget.textContent = `${count} ${word}`
         this.labelBadgeTarget.classList.add("text-[#dc4c3e]", "font-bold")
         this.labelBadgeTarget.classList.remove("text-gray-500", "font-medium")
         if (this.hasLabelIconTarget) this.labelIconTarget.classList.replace("text-gray-400", "text-[#dc4c3e]")
       } else {
-        this.labelBadgeTarget.textContent = "Labels"
+        this.labelBadgeTarget.textContent = labels.labels
         this.labelBadgeTarget.classList.remove("text-[#dc4c3e]", "font-bold")
         this.labelBadgeTarget.classList.add("text-gray-500", "font-medium")
         if (this.hasLabelIconTarget) this.labelIconTarget.classList.replace("text-[#dc4c3e]", "text-gray-400")

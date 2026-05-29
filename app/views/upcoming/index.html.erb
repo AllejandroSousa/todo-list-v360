@@ -3,9 +3,9 @@
   <!-- Header -->
   <div class="flex items-center justify-between mb-6 sticky top-0 bg-white/95 backdrop-blur-sm z-10 py-2 border-b border-gray-100">
     <div class="flex items-center space-x-2">
-      <h1 class="text-2xl font-bold text-gray-900">Upcoming</h1>
+      <h1 class="text-2xl font-bold text-gray-900"><%= t('upcoming.title') %></h1>
       <button data-controller="upcoming-calendar" class="flex items-center space-x-1 text-sm font-semibold text-gray-500 hover:text-gray-900 transition-colors px-2 py-1 rounded-md hover:bg-gray-100">
-        <span><%= @start_date.strftime("%b %Y") %></span>
+        <span><%= I18n.l(@start_date, format: "%b %Y") %></span>
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
       </button>
     </div>
@@ -17,7 +17,7 @@
       <% is_today = date == Date.today %>
       <a href="#day_block_<%= date.strftime('%Y-%m-%d') %>" data-turbo="false" class="flex flex-col items-center justify-center min-w-[48px] cursor-pointer group hover:no-underline">
         <span class="text-[11px] font-bold uppercase <%= is_today ? 'text-[#E34432]' : 'text-gray-400 group-hover:text-gray-600' %> mb-1">
-          <%= date.strftime("%a") %>
+          <%= I18n.l(date, format: "%a") %>
         </span>
         <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold <%= is_today ? 'bg-[#E34432] text-white shadow-md' : 'text-gray-700 group-hover:bg-gray-100' %> transition-colors">
           <%= date.day %>
@@ -33,18 +33,18 @@
         tasks_for_day = @tasks_by_date[date] || []
         
         day_title = if date == Date.today
-                      "Today"
+                      t('upcoming.today')
                     elsif date == Date.today + 1.day
-                      "Tomorrow"
+                      t('upcoming.tomorrow')
                     else
-                      date.strftime("%A")
+                      I18n.l(date, format: "%A")
                     end
       %>
       
       <div id="day_block_<%= date.strftime('%Y-%m-%d') %>" class="relative scroll-mt-24">
         <!-- Day Header -->
         <div class="flex items-center space-x-2 mb-3 border-b border-gray-100 pb-2">
-          <span class="text-sm font-bold text-gray-900"><%= date.strftime("%d %b") %> ‧ <%= day_title %></span>
+          <span class="text-sm font-bold text-gray-900"><%= I18n.l(date, format: "%d %b") %> ‧ <%= day_title %></span>
         </div>
 
         <!-- Tasks List -->
@@ -61,7 +61,7 @@
             <div class="text-[#dc4c3e] group-hover:bg-[#dc4c3e] group-hover:text-white rounded-full p-0.5 transition-colors">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
             </div>
-            <span class="text-sm font-medium">Add task</span>
+            <span class="text-sm font-medium"><%= t('upcoming.add_task') %></span>
           </button>
           
           <!-- Hidden Form Container injected with specific date -->

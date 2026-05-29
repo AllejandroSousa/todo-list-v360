@@ -16,8 +16,8 @@
       <div class="mx-auto w-48 h-32 bg-gray-50 rounded-xl mb-4 flex items-center justify-center">
         <svg class="w-12 h-12 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path></svg>
       </div>
-      <h3 class="text-sm font-semibold text-gray-900 mb-1">No tasks for this label</h3>
-      <p class="text-sm text-gray-500 mb-6 max-w-sm mx-auto">Keep your tasks organized by adding this label to new tasks.</p>
+      <h3 class="text-sm font-semibold text-gray-900 mb-1"><%= t('labels.empty_label_tasks') %></h3>
+      <p class="text-sm text-gray-500 mb-6 max-w-sm mx-auto"><%= t('labels.empty_label_subtitle') %></p>
     </div>
   <% end %>
 </div>
@@ -28,7 +28,7 @@
     <div class="flex items-center justify-center w-5 h-5 rounded-full text-red-600 group-hover:bg-red-600 group-hover:text-white transition-colors mr-1">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
     </div>
-    <span class="text-sm">Add task</span>
+    <span class="text-sm"><%= t('sidebar.add_task') %></span>
   </button>
   
   <div data-toggle-target="toggleable" class="hidden mt-2">

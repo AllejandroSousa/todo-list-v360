@@ -20,6 +20,7 @@ class ApplicationController < ActionController::Base
   private
 
   def set_locale
-    I18n.locale = current_user&.locale || I18n.default_locale
+    I18n.locale = params[:locale] || session[:locale] || current_user&.locale || I18n.default_locale
+    session[:locale] = I18n.locale if params[:locale].present?
   end
 end

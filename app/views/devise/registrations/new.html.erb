@@ -7,42 +7,41 @@
       <div class="w-8 h-8 rounded-lg bg-[#E34432] flex items-center justify-center">
         <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
       </div>
-      <%= link_to "todo list v360", unauthenticated_root_path, class: "text-xl font-bold tracking-tight text-[#E34432]" %>
+      <%= link_to t('home.logo'), unauthenticated_root_path, class: "text-xl font-bold tracking-tight text-[#E34432]" %>
     </div>
 
     <div class="max-w-md w-full mx-auto mt-20 lg:mt-0">
-      <h2 class="text-3xl font-bold tracking-tight mb-2">Sign up</h2>
-      <p class="text-gray-500 mb-8">Join millions of people getting more organized and productive.</p>
+      <h2 class="text-3xl font-bold tracking-tight mb-2"><%= t('auth.signup.title') %></h2>
+      <p class="text-gray-500 mb-8"><%= t('auth.signup.join_millions') %></p>
 
       <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "space-y-5" }) do |f| %>
         <%= render "devise/shared/error_messages", resource: resource %>
 
         <div>
-          <%= f.label :email, class: "block text-sm font-semibold mb-1" %>
-          <%= f.email_field :email, autofocus: true, autocomplete: "email", placeholder: "Enter your email", class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#E34432]/20 focus:border-[#E34432] transition-colors" %>
+          <%= f.label :email, t('auth.signup.email'), class: "block text-sm font-semibold mb-1" %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", placeholder: t('auth.signup.email_placeholder'), class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#E34432]/20 focus:border-[#E34432] transition-colors" %>
         </div>
 
         <div>
-          <%= f.label :password, class: "block text-sm font-semibold mb-1" %>
+          <%= f.label :password, t('auth.signup.password'), class: "block text-sm font-semibold mb-1" %>
           <% if @minimum_password_length %>
-          <span class="text-xs text-gray-400 font-normal ml-1">(<%= @minimum_password_length %> characters minimum)</span>
+          <span class="text-xs text-gray-400 font-normal ml-1">(<%= t('auth.signup.min_characters', count: @minimum_password_length) %>)</span>
           <% end %>
-          <%= f.password_field :password, autocomplete: "new-password", placeholder: "Create a strong password", class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#E34432]/20 focus:border-[#E34432] transition-colors" %>
+          <%= f.password_field :password, autocomplete: "new-password", placeholder: t('auth.signup.create_password_placeholder'), class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#E34432]/20 focus:border-[#E34432] transition-colors" %>
         </div>
 
         <div>
-          <%= f.label :password_confirmation, class: "block text-sm font-semibold mb-1" %>
-          <%= f.password_field :password_confirmation, autocomplete: "new-password", placeholder: "Confirm your password", class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#E34432]/20 focus:border-[#E34432] transition-colors" %>
+          <%= f.label :password_confirmation, t('auth.signup.password_confirmation'), class: "block text-sm font-semibold mb-1" %>
+          <%= f.password_field :password_confirmation, autocomplete: "new-password", placeholder: t('auth.signup.confirm_password_placeholder'), class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#E34432]/20 focus:border-[#E34432] transition-colors" %>
         </div>
 
         <div class="pt-4">
-          <%= f.submit "Start for free", class: "w-full bg-[#E34432] hover:bg-[#c53727] text-white font-semibold rounded-xl px-4 py-3 transition-colors shadow-lg shadow-red-500/20 cursor-pointer" %>
+          <%= f.submit t('auth.signup.submit'), class: "w-full bg-[#E34432] hover:bg-[#c53727] text-white font-semibold rounded-xl px-4 py-3 transition-colors shadow-lg shadow-red-500/20 cursor-pointer" %>
         </div>
       <% end %>
 
-      <div class="mt-8 text-center text-sm text-gray-600 font-medium">
-        Already have an account? 
-        <%= link_to "Log in", new_session_path(resource_name), class: "text-[#E34432] font-semibold hover:text-[#c53727] transition-colors" %>
+      <div class="mt-8 text-center text-sm text-gray-600 font-medium border-t border-gray-100 pt-4">
+        <%= link_to t('auth.links.already_have_account'), new_session_path(resource_name), class: "text-[#E34432] font-semibold hover:text-[#c53727] transition-colors" %>
       </div>
     </div>
   </div>
@@ -56,15 +55,15 @@
     <div class="max-w-md z-10 relative">
       <div class="text-6xl text-blue-400 font-serif mb-6 opacity-30">"</div>
       <h3 class="text-2xl md:text-3xl font-bold leading-tight mb-6">
-        I've tried every to-do app out there. Todo List V360 is the only one that actually stuck. Highly recommended!
+        <%= t('auth.signup.quote') %>
       </h3>
       <div class="flex items-center space-x-4">
         <div class="w-12 h-12 rounded-full bg-gray-200 overflow-hidden">
-          <%= image_tag "carlos.png", alt: "Carlos Vetter", class: "w-full h-full object-cover object-top" %>
+          <%= image_tag "carlos.png", alt: t('auth.signup.quote_author'), class: "w-full h-full object-cover object-top" %>
         </div>
         <div>
-          <div class="font-bold">Carlos Vetter</div>
-          <div class="text-sm text-gray-500">Co-Founder, V360</div>
+          <div class="font-bold"><%= t('auth.signup.quote_author') %></div>
+          <div class="text-sm text-gray-500"><%= t('auth.signup.quote_role') %></div>
         </div>
       </div>
     </div>

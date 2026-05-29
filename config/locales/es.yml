@@ -1,5 +1,20 @@
 es:
   hello: "Hola mundo"
+  date:
+    month_names: [~, "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"]
+    abbr_month_names: [~, "ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+    day_names: ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"]
+    abbr_day_names: ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"]
+    formats:
+      default: "%d/%m/%Y"
+      short: "%d de %b"
+      long: "%d de %B de %Y"
+  time:
+    formats:
+      default: "%d/%m/%Y %H:%M"
+      short: "%d de %b, %H:%M"
+      long: "%d de %B de %Y a las %H:%M"
+
   sidebar:
     inbox: "Bandeja de entrada"
     today: "Hoy"
@@ -39,3 +54,228 @@ es:
       language: "Idioma"
       language_help: "Por ahora, solo se admiten inglés, portugués y español."
       success: "Preferencias actualizadas con éxito."
+  
+  # Home/Landing Page
+  home:
+    logo: "todo list v360"
+    features: "Características"
+    for_teams: "Para equipos"
+    resources: "Recursos"
+    pricing: "Precios"
+    login: "Iniciar sesión"
+    signup: "Regístrate gratis"
+    start_free: "Regístrate gratis"
+    hero_title: "Organice su trabajo y su vida, finalmente."
+    hero_subtitle: "Manténgase enfocado, organizado y tranquilo con Todo List V360. El gestor de tareas y lista de deberes nº 1 del mundo."
+    stars_claim: "Más de 374 mil ★★★★★ valoraciones de usuarios reales"
+    clear_mind: "Despeje su mente"
+    fastest_way: "La forma más rápida de sacar las tareas de la cabeza."
+    nlu_desc_body: "Escriba casi cualquier cosa en el campo de tareas y el reconocimiento inteligente de lenguaje natural de Todo List V360 completará instantáneamente su lista."
+    nlu_example: "Comprar alimentos mañana a las 5pm"
+    work_project: "Proyecto de Trabajo"
+    mock_tasks_count: "3 tareas"
+    focus_important: "Concéntrese en lo importante"
+    mental_clarity: "Alcance esa claridad mental que tanto ha estado anhelando."
+    lists_desc: "Sus listas de tareas se organizan automáticamente en Hoy, Próximamente y vistas de Filtros personalizadas para ayudarle a priorizar el trabajo más importante."
+    pricing_section:
+      title: "Alcance la paz mental con Todo List V360"
+      cta: "Comience a organizar sus tareas hoy mismo y libere su energía creativa."
+    security: "Seguridad"
+    privacy: "Privacidad"
+    terms: "Términos"
+    features_section:
+      title: "Increíbles características para liberar su enfoque"
+      desc: "Todo List V360 proporciona todas las herramientas necesarias para gestionar sus tareas cotidianas de manera simple."
+      nlu_title: "Lenguaje Natural"
+      nlu_desc: "Escriba casi cualquier cosa en el campo de tareas y el reconocimiento de lenguaje inteligente completará su lista."
+      theme_title: "Modo Oscuro & Obsidian"
+      theme_desc: "Cambie instantáneamente al elegante tema oscuro Obsidian para aliviar la fatiga visual por la noche."
+      fast_title: "Rendimiento veloz con Turbo"
+      fast_desc: "Actualizaciones parciales ultrarrápidas sin recargar la página entera, manteniendo su flujo de trabalho fluido."
+
+  # Dashboard (Inbox, Today)
+  dashboard:
+    inbox:
+      title: "Bandeja de entrada"
+      empty_title: "Capture ahora, planifique después"
+      empty_subtitle: "La Bandeja de entrada es su lugar para insertar tareas rápidas. Despeje su mente ahora, organice cuando esté listo."
+    today:
+      title: "Hoy"
+      view: "Ver"
+      tasks_count:
+        one: "1 tarea"
+        other: "%{count} tareas"
+      empty_title: "¿Qué necesita hacer hoy?"
+      empty_subtitle: "Por defecto, las tareas añadidas aquí vencen hoy. Haga clic en + para añadir una tarea."
+
+  # Upcoming
+  upcoming:
+    title: "Próximamente"
+    today: "Hoy"
+    tomorrow: "Mañana"
+    add_task: "Añadir tarea"
+
+  # Filters & Labels
+  filters_labels:
+    title: "Filtros y Etiquetas"
+    filters: "Filtros"
+    labels: "Etiquetas"
+    no_filters: "Ningún filtro creado todavía."
+    no_labels: "Ninguna etiqueta creada todavía."
+    add_filter: "Añadir filtro"
+    add_label: "Añadir etiqueta"
+    edit_filter: "Editar filtro"
+    edit_label: "Editar etiqueta"
+    favorites: "Añadir a favoritos"
+    query: "Consulta"
+    query_help: "Las consultas permiten encontrar tareas por fecha de vencimiento, prioridad o etiqueta."
+    cancel: "Cancelar"
+    save: "Guardar"
+    add: "Añadir"
+    name: "Nombre"
+    color: "Color"
+    favorite_section: "Favoritos"
+
+  # Tasks & Detail Modal
+  tasks:
+    placeholder_name: "Nombre de la tarea"
+    placeholder_desc: "Descripción"
+    due_date: "Fecha de vencimiento"
+    priority: "Prioridad"
+    labels: "Etiquetas"
+    project: "Proyecto"
+    no_labels: "Ninguna etiqueta disponible"
+    add_task: "Añadir tarea"
+    save: "Guardar"
+    cancel: "Cancelar"
+    shortcut_weekend: "Fin de semana"
+    shortcut_next_week: "Próxima semana"
+    priorities:
+      p1: "Prioridad 1"
+      p2: "Prioridad 2"
+      p3: "Prioridad 3"
+      p4: "Prioridad 4"
+    detail:
+      breadcrumb_inbox: "Bandeja de entrada"
+      added_on: "Añadido el %{date} a las %{time}"
+      duplicate: "Duplicar"
+      copy_link: "Copiar enlace de la tarea"
+      view_activity: "Ver actividad"
+      delete: "Eliminar"
+      delete_confirm: "¿Está seguro de que desea eliminar esta tarea?"
+      close: "Cerrar"
+      subtasks: "Subtareas"
+      completed_subtasks: "Subtareas completadas"
+      comments: "Comentarios"
+      add_subtask: "Añadir subtarea"
+      prev_task: "Tarea anterior"
+      next_task: "Siguiente tarea"
+      more_actions: "Más acciones"
+      select_date: "Seleccionar una fecha"
+      activity_title: "Actividad de la tarea"
+      no_activity: "Ninguna actividad todavía."
+      added: "añadió"
+      completed: "completó"
+      uncompleted: "marcó como no completada"
+      changed_priority: "cambió la prioridad a"
+      changed_due_date: "cambió la fecha de vencimiento de"
+      of: "de"
+      history_end: "Eso es todo. No hay más historial para cargar."
+      you: "Usted"
+
+  # Comments
+  comments:
+    form:
+      placeholder: "Escribir un comentario..."
+      submit: "Comentar"
+      cancel: "Cancelar"
+    time_ago: "hace %{time}"
+
+  # Projects
+  projects:
+    placeholder_name: "Nombre del proyecto"
+    color: "Color"
+    add_favorite: "Añadir a favoritos"
+    add_project: "Añadir proyecto"
+    edit_project: "Editar proyecto"
+    delete_project: "Eliminar proyecto"
+    delete_confirm: "¿Está seguro de que desea eliminar este proyecto?"
+    empty_tasks: "Ninguna tarea en este proyecto."
+    inbox: "Bandeja de entrada"
+    pick_color: "Elija un color para su proyecto"
+    empty_title: "Comience su nuevo proyecto"
+    empty_subtitle: "Añada tareas para hacer un seguimiento de lo que necesita lograr para %{project}."
+
+  # Help Guide
+  help:
+    filters:
+      title: "Cómo usar Filtros"
+      desc: "Los filtros le permiten crear vistas personalizadas de sus tareas utilizando un lenguaje de consulta simple. Puede combinar diferentes condiciones para encontrar exactamente lo que necesita."
+      basic_queries: "Consultas Básicas"
+      table_query: "Consulta"
+      table_finds: "Lo que encuentra"
+      find_today: "Tareas que vencen hoy"
+      find_tomorrow: "Tareas que vencen mañana"
+      find_upcoming: "Tareas que vencen después de hoy"
+      find_overdue: "Tareas con fechas de vencimiento pasadas"
+      find_priority: "Tareas con la prioridad especificada"
+      find_inbox: "Tareas que no están asignadas a ningún proyecto"
+      find_label: "Tareas que contienen una etiqueta específica (ej. @trabajo)"
+      find_project: "Tareas pertenecientes a un proyecto específico"
+      find_search: "Cualquier texto que no coincida con lo anterior buscará en el título de la tarea"
+      combining_queries: "Combinación de Consultas"
+      combining_desc: "Puede combinar múltiples consultas utilizando los operadores & (Y) y | (O)."
+      example1_desc: "Encuentra tareas que vencen hoy Y tienen prioridad 1."
+      example2_desc: "Encuentra tareas que tienen la etiqueta @trabajo O la etiqueta @tareas."
+      example3_desc: "Encuentra tareas atrasadas en el proyecto Personal, O tareas que vencen hoy con Prioridad 1."
+
+  # Devise Auth
+  auth:
+    login:
+      title: "Iniciar sesión"
+      welcome_back: "¡Bienvenido de vuelta! Por favor, introduzca sus datos."
+      email: "Dirección de correo electrónico"
+      email_placeholder: "Introduzca su correo electrónico"
+      password: "Contraseña"
+      remember_me: "Recordarme"
+      submit: "Iniciar sesión"
+      signup_link: "¿No tiene una cuenta? Regístrate gratis"
+      forgot_password: "¿Olvidó su contraseña?"
+      quote: "Todo List V360 me da la claridad que necesito para concentrarme en lo que realmente importa. Es un cambio de juego."
+      quote_author: "Gustavo Carvalho"
+      quote_role: "Líder Técnico, V360"
+    signup:
+      title: "Registrarse"
+      join_millions: "Únase a millones de personas que se organizan más."
+      email: "Dirección de correo electrónico"
+      email_placeholder: "Introduzca su correo electrónico"
+      password: "Contraseña"
+      create_password_placeholder: "Cree una contraseña fuerte"
+      password_confirmation: "Confirmar contraseña"
+      confirm_password_placeholder: "Confirme su contraseña"
+      min_characters: "%{count} caracteres como mínimo"
+      submit: "Regístrate gratis"
+      login_link: "¿Ya tiene una cuenta? Iniciar sesión"
+      quote: "He probado todas las aplicaciones de tareas existentes. Todo List V360 es la única que realmente funcionó. ¡Muy recomendado!"
+      quote_author: "Carlos Vetter"
+      quote_role: "Cofundador, V360"
+    links:
+      already_have_account: "¿Ya tiene una cuenta? Iniciar sesión"
+      dont_have_account: "¿No tiene una cuenta? Regístrate"
+      forgot_password: "¿Olvidó su contraseña?"
+      didnt_receive_confirmation: "¿No recibió las instrucciones de confirmación?"
+      didnt_receive_unlock: "¿No recibió las instrucciones de desbloqueo?"
+      sign_in_with: "Iniciar sesión con %{provider}"
+    forgot_password:
+      title: "¿Olvidó su contraseña?"
+      submit: "Enviar instrucciones para restablecer contraseña"
+    change_password:
+      title: "Cambiar su contraseña"
+      new_password: "Nueva contraseña"
+      confirm_new_password: "Confirmar nueva contraseña"
+      submit: "Cambiar mi contraseña"
+
+  # Labels view
+  labels:
+    empty_label_tasks: "Ninguna tarea para esta etiqueta"
+    empty_label_subtitle: "Mantenga sus tareas organizadas añadiendo esta etiqueta a nuevas tareas."

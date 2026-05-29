@@ -4,7 +4,7 @@
     <h1 class="text-2xl font-bold text-gray-900"><%= @project.name %></h1>
   </div>
   <div class="flex items-center space-x-2 text-gray-400">
-    <%= button_to project_path(@project), method: :delete, class: "p-2 hover:bg-gray-100 rounded-md hover:text-red-600 transition-colors", data: { turbo_confirm: "Delete this project and all its tasks?" } do %>
+    <%= button_to project_path(@project), method: :delete, class: "p-2 hover:bg-gray-100 rounded-md hover:text-red-600 transition-colors", data: { turbo_confirm: t('projects.delete_confirm') } do %>
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
     <% end %>
   </div>
@@ -21,8 +21,8 @@
       <div class="mx-auto w-48 h-32 bg-gray-50 rounded-xl mb-4 flex items-center justify-center">
         <span class="w-12 h-12 rounded-full" style="background-color: <%= @project.color %>; opacity: 0.2;"></span>
       </div>
-      <h3 class="text-sm font-semibold text-gray-900 mb-1">Start your new project</h3>
-      <p class="text-sm text-gray-500 mb-6 max-w-sm mx-auto">Add tasks to keep track of what you need to accomplish for <%= @project.name %>.</p>
+      <h3 class="text-sm font-semibold text-gray-900 mb-1"><%= t('projects.empty_title') %></h3>
+      <p class="text-sm text-gray-500 mb-6 max-w-sm mx-auto"><%= t('projects.empty_subtitle', project: @project.name) %></p>
     </div>
   <% end %>
 </div>
@@ -33,7 +33,7 @@
     <div class="flex items-center justify-center w-5 h-5 rounded-full text-red-600 group-hover:bg-red-600 group-hover:text-white transition-colors mr-1">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
     </div>
-    <span class="text-sm">Add task</span>
+    <span class="text-sm"><%= t('sidebar.add_task') %></span>
   </button>
   
   <div data-toggle-target="toggleable" class="hidden mt-2">

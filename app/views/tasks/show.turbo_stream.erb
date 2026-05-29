@@ -1,4 +1,4 @@
-<% breadcrumb = @task.project ? @task.project.name : "Inbox" %>
+<% breadcrumb = @task.project ? @task.project.name : t('projects.inbox') %>
 <%= turbo_stream.update "global_task_detail_header" do %>
   <!-- Left Side: Breadcrumb -->
   <div class="flex items-center text-[13px] text-gray-500 font-medium space-x-2">
@@ -13,39 +13,39 @@
   <!-- Right Side: Actions -->
   <div class="flex items-center space-x-1" data-controller="task-nav toggle">
     <!-- Nav arrows (Stimulus will handle finding prev/next task in DOM) -->
-    <button data-action="click->task-nav#prev" data-task-id="<%= @task.id %>" class="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors" title="Previous task">
+    <button data-action="click->task-nav#prev" data-task-id="<%= @task.id %>" class="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors" title="<%= t('tasks.detail.prev_task') %>">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg>
     </button>
-    <button data-action="click->task-nav#next" data-task-id="<%= @task.id %>" class="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors" title="Next task">
+    <button data-action="click->task-nav#next" data-task-id="<%= @task.id %>" class="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors" title="<%= t('tasks.detail.next_task') %>">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
     </button>
     
     <!-- 3 Dots Menu -->
     <div class="relative">
-      <button data-action="click->toggle#toggle" class="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors ml-1" title="More actions">
+      <button data-action="click->toggle#toggle" class="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors ml-1" title="<%= t('tasks.detail.more_actions') %>">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path></svg>
       </button>
       
       <!-- Dropdown -->
       <div data-toggle-target="toggleable" class="hidden absolute right-0 mt-1 w-56 bg-white border border-gray-100 rounded-lg shadow-xl z-50 py-1">
         <div class="px-4 py-2 text-xs text-gray-400 border-b border-gray-100">
-          Added on <%= @task.created_at.strftime("%b %d") %> &middot; <%= @task.created_at.strftime("%I:%M %p") %>
+          <%= t('tasks.detail.added_on', date: I18n.l(@task.created_at, format: "%b %d"), time: I18n.l(@task.created_at, format: "%I:%M %p")) %>
         </div>
         <%= button_to duplicate_task_path(@task), method: :post, form_class: "block", class: "w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center" do %>
           <svg class="w-4 h-4 mr-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg>
-          Duplicate
+          <%= t('tasks.detail.duplicate') %>
         <% end %>
         <button data-controller="clipboard" data-action="clipboard#copy" data-clipboard-text="<%= task_url(@task) %>" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center">
           <svg class="w-4 h-4 mr-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
-          Copy link to task
+          <%= t('tasks.detail.copy_link') %>
         </button>
         <%= link_to activity_task_path(@task), data: { turbo_stream: true }, class: "w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center border-b border-gray-100" do %>
           <svg class="w-4 h-4 mr-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
-          View activity
+          <%= t('tasks.detail.view_activity') %>
         <% end %>
-        <%= button_to task_path(@task), method: :delete, data: { turbo_confirm: "Are you sure you want to delete this task?" }, form_class: "block", class: "w-full text-left px-4 py-2 text-sm text-[#dc4c3e] hover:bg-red-50 flex items-center" do %>
+        <%= button_to task_path(@task), method: :delete, data: { turbo_confirm: t('tasks.detail.delete_confirm') }, form_class: "block", class: "w-full text-left px-4 py-2 text-sm text-[#dc4c3e] hover:bg-red-50 flex items-center" do %>
           <svg class="w-4 h-4 mr-3 text-[#dc4c3e]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-          Delete
+          <%= t('tasks.detail.delete') %>
         <% end %>
       </div>
     </div>
@@ -54,7 +54,7 @@
     <div class="h-4 w-px bg-gray-200 mx-1"></div>
 
     <!-- Close button -->
-    <button data-action="modal#closeDetail" class="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors ml-1" title="Close">
+    <button data-action="modal#closeDetail" class="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors ml-1" title="<%= t('tasks.detail.close') %>">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
     </button>
   </div>
@@ -72,7 +72,7 @@
             <% if @task.completed_at.present? %>
               <%= f.hidden_field :completed_at, value: "" %>
               <button type="submit" class="w-5 h-5 rounded-full border border-transparent bg-gray-200 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-400 flex items-center justify-center transition-colors">
-                <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
               </button>
             <% else %>
               <%= f.hidden_field :completed_at, value: Time.current %>
@@ -96,7 +96,7 @@
       <!-- Sub-tasks -->
       <div class="mt-6 pt-4 border-t border-gray-100" data-controller="toggle">
         <div class="font-bold text-gray-900 mb-2 flex items-center justify-between cursor-pointer group" data-action="click->toggle#toggle">
-          <span>Sub-tasks</span>
+          <span><%= t('tasks.detail.subtasks') %></span>
           <svg data-toggle-target="icon" class="w-4 h-4 text-gray-400 group-hover:text-gray-600 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
         </div>
         
@@ -109,7 +109,7 @@
 
             <% completed_subtasks = @task.subtasks.where.not(completed_at: nil).order(completed_at: :desc) %>
             <div class="mb-4 <%= 'hidden' if completed_subtasks.empty? %>" id="completed_subtasks_container_<%= @task.id %>">
-               <div class="font-bold text-gray-900 mb-4 mt-6">Completed sub-tasks</div>
+               <div class="font-bold text-gray-900 mb-4 mt-6"><%= t('tasks.detail.completed_subtasks') %></div>
                <div class="space-y-0 opacity-60" id="task_<%= @task.id %>_completed_subtasks">
                  <% completed_subtasks.each do |subtask| %>
                    <%= render partial: "tasks/task", locals: { task: subtask } %>
@@ -121,7 +121,7 @@
         <div data-controller="toggle" class="mb-6 mt-2">
           <button data-action="toggle#toggle" data-toggle-target="toggleable" class="flex items-center text-gray-500 text-sm font-medium cursor-pointer hover:text-gray-900 w-full rounded hover:bg-gray-50 p-1.5 -ml-1.5 transition-colors">
             <svg class="w-5 h-5 mr-2 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-            Add sub-task
+            <%= t('tasks.detail.add_subtask') %>
           </button>
           <div data-toggle-target="toggleable" class="hidden mt-2">
             <%= render partial: "tasks/form", locals: { task: Task.new, parent_id: @task.id, extra_form_actions: "turbo:submit-end->toggle#toggle", cancel_action: "toggle#toggle" } %>
@@ -132,7 +132,7 @@
         <!-- Comments Section -->
         <div class="mt-6 pt-4 border-t border-gray-100" data-controller="toggle">
           <div class="font-bold text-gray-900 mb-2 flex items-center justify-between cursor-pointer group" data-action="click->toggle#toggle">
-            <span>Comments</span>
+            <span><%= t('tasks.detail.comments') %></span>
             <svg data-toggle-target="icon" class="w-4 h-4 text-gray-400 group-hover:text-gray-600 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
           </div>
           
@@ -156,7 +156,7 @@
         
         <!-- Project -->
         <div>
-          <h4 class="text-xs font-semibold text-gray-500 mb-2">Project</h4>
+          <h4 class="text-xs font-semibold text-gray-500 mb-2"><%= t('tasks.project') %></h4>
           <%= form_with model: @task, data: { controller: "auto-submit" }, class: "w-full" do |f| %>
             <%= hidden_field_tag :context, "modal" %>
             <div class="flex items-center group relative">
@@ -167,28 +167,28 @@
                   <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path></svg>
                 <% end %>
               </span>
-              <%= f.collection_select :project_id, current_user.projects, :id, :name, { include_blank: "Inbox" }, { data: { action: "change->auto-submit#submit" }, class: "w-full bg-transparent border-0 pl-7 pr-2 py-1 text-sm text-gray-900 focus:ring-0 cursor-pointer appearance-none hover:bg-gray-200 rounded transition-colors" } %>
+              <%= f.collection_select :project_id, current_user.projects, :id, :name, { include_blank: t('projects.inbox') }, { data: { action: "change->auto-submit#submit" }, class: "w-full bg-transparent border-0 pl-7 pr-2 py-1 text-sm text-gray-900 focus:ring-0 cursor-pointer appearance-none hover:bg-gray-200 rounded transition-colors" } %>
             </div>
           <% end %>
         </div>
         
         <!-- Date -->
         <div>
-          <h4 class="text-xs font-semibold text-gray-500 mb-2">Due date</h4>
+          <h4 class="text-xs font-semibold text-gray-500 mb-2"><%= t('tasks.due_date') %></h4>
           <%= form_with model: @task, data: { controller: "auto-submit" }, class: "w-full" do |f| %>
             <%= hidden_field_tag :context, "modal" %>
             <div class="flex items-center group relative">
               <span class="absolute left-1 pointer-events-none flex items-center h-full">
                 <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
               </span>
-              <%= f.text_field :due_date, data: { controller: "flatpickr", action: "change->auto-submit#submit" }, class: "w-full bg-transparent border-0 pl-7 pr-2 py-1 text-sm text-gray-900 focus:ring-0 cursor-pointer hover:bg-gray-200 rounded transition-colors", value: @task.due_date, placeholder: "Select a date" %>
+              <%= f.text_field :due_date, data: { controller: "flatpickr", action: "change->auto-submit#submit" }, class: "w-full bg-transparent border-0 pl-7 pr-2 py-1 text-sm text-gray-900 focus:ring-0 cursor-pointer hover:bg-gray-200 rounded transition-colors", value: @task.due_date, placeholder: t('tasks.detail.select_date') %>
             </div>
           <% end %>
         </div>
 
         <!-- Priority -->
         <div>
-          <h4 class="text-xs font-semibold text-gray-500 mb-2">Priority</h4>
+          <h4 class="text-xs font-semibold text-gray-500 mb-2"><%= t('tasks.priority') %></h4>
           <%= form_with model: @task, data: { controller: "auto-submit" }, class: "w-full" do |f| %>
             <%= hidden_field_tag :context, "modal" %>
             <div class="flex items-center group relative">
@@ -201,14 +201,14 @@
                                 end %>
                 <svg class="w-4 h-4 <%= tick_color %>" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path></svg>
               </span>
-              <%= f.select :priority, [["Priority 1", 1], ["Priority 2", 2], ["Priority 3", 3], ["Priority 4", 4]], {}, { data: { action: "change->auto-submit#submit" }, class: "w-full bg-transparent border-0 pl-7 pr-2 py-1 text-sm text-gray-900 focus:ring-0 cursor-pointer appearance-none hover:bg-gray-200 rounded transition-colors" } %>
+              <%= f.select :priority, [[t('tasks.priorities.p1'), 1], [t('tasks.priorities.p2'), 2], [t('tasks.priorities.p3'), 3], [t('tasks.priorities.p4'), 4]], {}, { data: { action: "change->auto-submit#submit" }, class: "w-full bg-transparent border-0 pl-7 pr-2 py-1 text-sm text-gray-900 focus:ring-0 cursor-pointer appearance-none hover:bg-gray-200 rounded transition-colors" } %>
             </div>
           <% end %>
         </div>
 
         <!-- Labels -->
         <div>
-          <h4 class="text-xs font-semibold text-gray-500 mb-2">Labels</h4>
+          <h4 class="text-xs font-semibold text-gray-500 mb-2"><%= t('tasks.labels') %></h4>
           <%= form_with model: @task, data: { controller: "auto-submit" }, class: "w-full space-y-1 mt-1" do |f| %>
             <%= hidden_field_tag :context, "modal" %>
             <%= f.collection_check_boxes :label_ids, current_user.labels, :id, :name do |b| %>
@@ -219,7 +219,7 @@
             <% end %>
           <% end %>
           <% if current_user.labels.empty? %>
-            <span class="text-sm text-gray-400">No labels available</span>
+            <span class="text-sm text-gray-400"><%= t('tasks.no_labels') %></span>
           <% end %>
         </div>
 

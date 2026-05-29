@@ -15,13 +15,13 @@ RSpec.describe Task, type: :model do
     it "is invalid without content" do
       task = build(:task, content: nil)
       expect(task).to_not be_valid
-      expect(task.errors[:content]).to include("can't be blank")
+      expect(task.errors[:content]).to include(I18n.t('errors.messages.blank'))
     end
 
     it "is invalid without a user" do
       task = build(:task, user: nil)
       expect(task).to_not be_valid
-      expect(task.errors[:user]).to include("must exist")
+      expect(task.errors[:user]).to include(I18n.t('errors.messages.required'))
     end
   end
 

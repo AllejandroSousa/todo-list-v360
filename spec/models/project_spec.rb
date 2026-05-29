@@ -10,13 +10,13 @@ RSpec.describe Project, type: :model do
     it "is invalid without a name" do
       project = build(:project, name: nil)
       expect(project).to_not be_valid
-      expect(project.errors[:name]).to include("can't be blank")
+      expect(project.errors[:name]).to include(I18n.t('errors.messages.blank'))
     end
 
     it "is invalid without a user" do
       project = build(:project, user: nil)
       expect(project).to_not be_valid
-      expect(project.errors[:user]).to include("must exist")
+      expect(project.errors[:user]).to include(I18n.t('errors.messages.required'))
     end
   end
 

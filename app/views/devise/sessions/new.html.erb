@@ -7,12 +7,12 @@
       <div class="w-8 h-8 rounded-lg bg-[#E34432] flex items-center justify-center">
         <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
       </div>
-      <%= link_to "todo list v360", unauthenticated_root_path, class: "text-xl font-bold tracking-tight text-[#E34432]" %>
+      <%= link_to t('home.logo'), unauthenticated_root_path, class: "text-xl font-bold tracking-tight text-[#E34432]" %>
     </div>
 
     <div class="max-w-md w-full mx-auto mt-20 lg:mt-0">
-      <h2 class="text-3xl font-bold tracking-tight mb-2">Log in</h2>
-      <p class="text-gray-500 mb-8">Welcome back! Please enter your details.</p>
+      <h2 class="text-3xl font-bold tracking-tight mb-2"><%= t('auth.login.title') %></h2>
+      <p class="text-gray-500 mb-8"><%= t('auth.login.welcome_back') %></p>
 
       <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "space-y-5" }) do |f| %>
         
@@ -24,12 +24,12 @@
         <% end %>
 
         <div>
-          <%= f.label :email, class: "block text-sm font-semibold mb-1" %>
-          <%= f.email_field :email, autofocus: true, autocomplete: "email", placeholder: "Enter your email", class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#E34432]/20 focus:border-[#E34432] transition-colors" %>
+          <%= f.label :email, t('auth.login.email'), class: "block text-sm font-semibold mb-1" %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", placeholder: t('auth.login.email_placeholder'), class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#E34432]/20 focus:border-[#E34432] transition-colors" %>
         </div>
 
         <div>
-          <%= f.label :password, class: "block text-sm font-semibold mb-1" %>
+          <%= f.label :password, t('auth.login.password'), class: "block text-sm font-semibold mb-1" %>
           <%= f.password_field :password, autocomplete: "current-password", placeholder: "••••••••", class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#E34432]/20 focus:border-[#E34432] transition-colors" %>
         </div>
 
@@ -37,23 +37,22 @@
           <% if devise_mapping.rememberable? %>
             <div class="flex items-center">
               <%= f.check_box :remember_me, class: "w-4 h-4 rounded border-gray-300 text-[#E34432] focus:ring-[#E34432]" %>
-              <%= f.label :remember_me, class: "ml-2 text-sm text-gray-600 font-medium" %>
+              <%= f.label :remember_me, t('auth.login.remember_me'), class: "ml-2 text-sm text-gray-600 font-medium" %>
             </div>
           <% end %>
           
           <%- if devise_mapping.recoverable? && controller_name != 'passwords' && controller_name != 'registrations' %>
-            <%= link_to "Forgot password?", new_password_path(resource_name), class: "text-sm font-semibold text-[#E34432] hover:text-[#c53727] transition-colors" %>
+            <%= link_to t('auth.login.forgot_password'), new_password_path(resource_name), class: "text-sm font-semibold text-[#E34432] hover:text-[#c53727] transition-colors" %>
           <% end %>
         </div>
 
         <div class="pt-2">
-          <%= f.submit "Log in", class: "w-full bg-[#E34432] hover:bg-[#c53727] text-white font-semibold rounded-xl px-4 py-3 transition-colors shadow-lg shadow-red-500/20 cursor-pointer" %>
+          <%= f.submit t('auth.login.submit'), class: "w-full bg-[#E34432] hover:bg-[#c53727] text-white font-semibold rounded-xl px-4 py-3 transition-colors shadow-lg shadow-red-500/20 cursor-pointer" %>
         </div>
       <% end %>
 
-      <div class="mt-8 text-center text-sm text-gray-600 font-medium">
-        Don't have an account? 
-        <%= link_to "Sign up", new_registration_path(resource_name), class: "text-[#E34432] font-semibold hover:text-[#c53727] transition-colors" %>
+      <div class="mt-8 text-center text-sm text-gray-600 font-medium border-t border-gray-100 pt-4">
+        <%= link_to t('auth.links.dont_have_account'), new_registration_path(resource_name), class: "text-[#E34432] font-semibold hover:text-[#c53727] transition-colors" %>
       </div>
     </div>
   </div>
@@ -67,15 +66,15 @@
     <div class="max-w-md z-10 relative">
       <div class="text-6xl text-[#E34432] font-serif mb-6 opacity-30">"</div>
       <h3 class="text-2xl md:text-3xl font-bold leading-tight mb-6">
-        Todo List V360 gives me the clarity I need to focus on what actually matters. It's a game changer.
+        <%= t('auth.login.quote') %>
       </h3>
       <div class="flex items-center space-x-4">
         <div class="w-12 h-12 rounded-full bg-gray-200 overflow-hidden">
-          <%= image_tag "gustavo.jpg", alt: "Gustavo Carvalho", class: "w-full h-full object-cover object-top" %>
+          <%= image_tag "gustavo.jpg", alt: t('auth.login.quote_author'), class: "w-full h-full object-cover object-top" %>
         </div>
         <div>
-          <div class="font-bold">Gustavo Carvalho</div>
-          <div class="text-sm text-gray-500">Tech Lead, V360</div>
+          <div class="font-bold"><%= t('auth.login.quote_author') %></div>
+          <div class="text-sm text-gray-500"><%= t('auth.login.quote_role') %></div>
         </div>
       </div>
     </div>

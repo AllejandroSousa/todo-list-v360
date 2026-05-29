@@ -1,5 +1,20 @@
 pt-BR:
   hello: "Olá mundo"
+  date:
+    month_names: [~, "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"]
+    abbr_month_names: [~, "jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+    day_names: ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"]
+    abbr_day_names: ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"]
+    formats:
+      default: "%d/%m/%Y"
+      short: "%d de %b"
+      long: "%d de %B de %Y"
+  time:
+    formats:
+      default: "%d/%m/%Y %H:%M"
+      short: "%d de %b, %H:%M"
+      long: "%d de %B de %Y às %H:%M"
+
   sidebar:
     inbox: "Entrada"
     today: "Hoje"
@@ -39,3 +54,228 @@ pt-BR:
       language: "Idioma"
       language_help: "Por enquanto, apenas Inglês, Português e Espanhol são suportados."
       success: "Preferências atualizadas com sucesso."
+  
+  # Home/Landing Page
+  home:
+    logo: "todo list v360"
+    features: "Funcionalidades"
+    for_teams: "Para equipes"
+    resources: "Recursos"
+    pricing: "Preços"
+    login: "Entrar"
+    signup: "Cadastre-se grátis"
+    start_free: "Comece grátis"
+    hero_title: "Organize seu trabalho e sua vida, finalmente."
+    hero_subtitle: "Fique focado, organizado e calmo com o Todo List V360. O gerenciador de tarefas e lista de afazeres nº 1 do mundo."
+    stars_claim: "Mais de 374 mil ★★★★★ avaliações de usuários reais"
+    clear_mind: "Esvazie a mente"
+    fastest_way: "A forma mais rápida de tirar as tarefas da cabeça."
+    nlu_desc_body: "Digite quase qualquer coisa no campo de tarefas e o reconhecimento inteligente de linguagem de Todo List V360 preencherá instantaneamente sua lista."
+    nlu_example: "Comprar mantimentos amanhã às 17h"
+    work_project: "Projeto de Trabalho"
+    mock_tasks_count: "3 tarefas"
+    focus_important: "Foque no que importa"
+    mental_clarity: "Alcance a clareza mental pela qual você tanto esperava."
+    lists_desc: "Suas listas de tarefas são organizadas automaticamente em Hoje, Em breve e visualizações de Filtros personalizadas para ajudar você a priorizar o trabalho mais importante."
+    security: "Segurança"
+    privacy: "Privacidade"
+    terms: "Termos"
+    features_section:
+      title: "Recursos incríveis para liberar seu foco"
+      desc: "Todo List V360 fornece todas as ferramentas necessárias para gerenciar tarefas cotidianas de forma simples."
+      nlu_title: "Linguagem Natural"
+      nlu_desc: "Digite qualquer coisa e o reconhecimento de linguagem natural inteligente preencherá sua lista de tarefas."
+      theme_title: "Modo Escuro & Obsidian"
+      theme_desc: "Alterne instantaneamente para o elegante tema escuro Obsidian para aliviar seus olhos à noite."
+      fast_title: "Desempenho Veloz com Turbo"
+      fast_desc: "Atualizações parciais ultrarrápidas sem recarregar a página, mantendo seu fluxo de trabalho produtivo."
+    pricing_section:
+      title: "Alcance a paz de espírito com o Todo List V360"
+      cta: "Comece a organizar suas tarefas agora mesmo e libere sua criatividade."
+
+  # Dashboard (Inbox, Today)
+  dashboard:
+    inbox:
+      title: "Entrada"
+      empty_title: "Capture agora, planeje depois"
+      empty_subtitle: "A Inbox é o seu lugar para inserção rápida de tarefas. Limpe sua mente agora, organize quando estiver pronto."
+    today:
+      title: "Hoje"
+      view: "Visualizar"
+      tasks_count:
+        one: "1 tarefa"
+        other: "%{count} tarefas"
+      empty_title: "O que você precisa fazer hoje?"
+      empty_subtitle: "Por padrão, as tarefas adicionadas aqui expiram hoje. Clique em + para adicionar uma tarefa."
+
+  # Upcoming
+  upcoming:
+    title: "Em breve"
+    today: "Hoje"
+    tomorrow: "Amanhã"
+    add_task: "Adicionar tarefa"
+
+  # Filters & Labels
+  filters_labels:
+    title: "Filtros e Etiquetas"
+    filters: "Filtros"
+    labels: "Etiquetas"
+    no_filters: "Nenhum filtro criado ainda."
+    no_labels: "Nenhuma etiqueta criada ainda."
+    add_filter: "Adicionar filtro"
+    add_label: "Adicionar etiqueta"
+    edit_filter: "Editar filtro"
+    edit_label: "Editar etiqueta"
+    favorites: "Adicionar aos favoritos"
+    query: "Consulta"
+    query_help: "Consultas permitem encontrar tarefas por data de vencimento, prioridade ou etiqueta."
+    cancel: "Cancelar"
+    save: "Salvar"
+    add: "Adicionar"
+    name: "Nome"
+    color: "Cor"
+    favorite_section: "Favoritos"
+
+  # Tasks & Detail Modal
+  tasks:
+    placeholder_name: "Nome da tarefa"
+    placeholder_desc: "Descrição"
+    due_date: "Data de vencimento"
+    priority: "Prioridade"
+    labels: "Etiquetas"
+    project: "Projeto"
+    no_labels: "Nenhuma etiqueta disponível"
+    add_task: "Adicionar tarefa"
+    save: "Salvar"
+    cancel: "Cancelar"
+    shortcut_weekend: "Fim de semana"
+    shortcut_next_week: "Próxima semana"
+    priorities:
+      p1: "Prioridade 1"
+      p2: "Prioridade 2"
+      p3: "Prioridade 3"
+      p4: "Prioridade 4"
+    detail:
+      breadcrumb_inbox: "Entrada"
+      added_on: "Adicionado em %{date} às %{time}"
+      duplicate: "Duplicar"
+      copy_link: "Copiar link da tarefa"
+      view_activity: "Ver atividade"
+      delete: "Excluir"
+      delete_confirm: "Tem certeza que deseja excluir esta tarefa?"
+      close: "Fechar"
+      subtasks: "Subtarefas"
+      completed_subtasks: "Subtarefas concluídas"
+      comments: "Comentários"
+      add_subtask: "Adicionar subtarefa"
+      prev_task: "Tarefa anterior"
+      next_task: "Próxima tarefa"
+      more_actions: "Mais ações"
+      select_date: "Selecionar uma data"
+      activity_title: "Atividade da tarefa"
+      no_activity: "Nenhuma atividade ainda."
+      added: "adicionou"
+      completed: "concluiu"
+      uncompleted: "desmarcou como concluída"
+      changed_priority: "alterou a prioridade para"
+      changed_due_date: "alterou a data de vencimento de"
+      of: "de"
+      history_end: "Isso é tudo. Não há mais histórico para carregar."
+      you: "Você"
+
+  # Comments
+  comments:
+    form:
+      placeholder: "Escrever um comentário..."
+      submit: "Comentar"
+      cancel: "Cancelar"
+    time_ago: "há %{time}"
+
+  # Projects
+  projects:
+    placeholder_name: "Nome do projeto"
+    color: "Cor"
+    add_favorite: "Adicionar aos favoritos"
+    add_project: "Adicionar projeto"
+    edit_project: "Editar projeto"
+    delete_project: "Excluir projeto"
+    delete_confirm: "Tem certeza que deseja excluir este projeto?"
+    empty_tasks: "Nenhuma tarefa neste projeto."
+    inbox: "Entrada"
+    pick_color: "Escolha uma cor para o seu projeto"
+    empty_title: "Comece seu novo projeto"
+    empty_subtitle: "Adicione tarefas para acompanhar o que você precisa realizar para %{project}."
+
+  # Help Guide
+  help:
+    filters:
+      title: "Como usar Filtros"
+      desc: "Os filtros permitem criar visualizações personalizadas de suas tarefas usando uma linguagem de consulta simples. Você pode combinar diferentes condições para encontrar exatamente o que precisa."
+      basic_queries: "Consultas Básicas"
+      table_query: "Consulta"
+      table_finds: "O que encontra"
+      find_today: "Tarefas que vencem hoje"
+      find_tomorrow: "Tarefas que vencem amanhã"
+      find_upcoming: "Tarefas que vencem após hoje"
+      find_overdue: "Tarefas com datas de vencimento passadas"
+      find_priority: "Tarefas com a prioridade especificada"
+      find_inbox: "Tarefas que não estão atribuídas a nenhum projeto"
+      find_label: "Tarefas que contêm uma etiqueta específica (ex: @trabalho)"
+      find_project: "Tarefas pertencentes a um projeto específico"
+      find_search: "Qualquer texto que não corresponda ao acima buscará no título da tarefa"
+      combining_queries: "Combinando Consultas"
+      combining_desc: "Você pode combinar várias consultas usando os operadores & (E) e | (OU)."
+      example1_desc: "Encontra tarefas que vencem hoje E têm prioridade 1."
+      example2_desc: "Encontra tarefas que têm a etiqueta @trabalho OU a etiqueta @tarefas."
+      example3_desc: "Encontra tarefas atrasadas no projeto Pessoal OU tarefas que vencem hoje com Prioridade 1."
+
+  # Devise Auth
+  auth:
+    login:
+      title: "Entrar"
+      welcome_back: "Bem-vindo de volta! Por favor, insira seus dados."
+      email: "Endereço de e-mail"
+      email_placeholder: "Digite seu e-mail"
+      password: "Senha"
+      remember_me: "Lembrar-me"
+      submit: "Entrar"
+      signup_link: "Não tem uma conta? Cadastre-se grátis"
+      forgot_password: "Esqueceu a senha?"
+      quote: "O Todo List V360 me dá a clareza que preciso para focar no que realmente importa. É um divisor de águas."
+      quote_author: "Gustavo Carvalho"
+      quote_role: "Líder Técnico, V360"
+    signup:
+      title: "Cadastrar-se"
+      join_millions: "Junte-se a milhões de pessoas que se organizam mais."
+      email: "Endereço de e-mail"
+      email_placeholder: "Digite seu e-mail"
+      password: "Senha"
+      create_password_placeholder: "Crie uma senha forte"
+      password_confirmation: "Confirmar senha"
+      confirm_password_placeholder: "Confirme sua senha"
+      min_characters: "%{count} caracteres no mínimo"
+      submit: "Comece grátis"
+      login_link: "Já tem uma conta? Faça login"
+      quote: "Eu tentei todos os aplicativos de tarefas existentes. O Todo List V360 é o único que realmente deu certo. Altamente recomendado!"
+      quote_author: "Carlos Vetter"
+      quote_role: "Cofundador, V360"
+    links:
+      already_have_account: "Já tem uma conta? Entrar"
+      dont_have_account: "Não tem uma conta? Cadastre-se"
+      forgot_password: "Esqueceu sua senha?"
+      didnt_receive_confirmation: "Não recebeu as instruções de confirmação?"
+      didnt_receive_unlock: "Não recebeu as instruções de desbloqueio?"
+      sign_in_with: "Entrar com %{provider}"
+    forgot_password:
+      title: "Esqueceu sua senha?"
+      submit: "Enviar instruções de redefinição de senha"
+    change_password:
+      title: "Alterar sua senha"
+      new_password: "Nova senha"
+      confirm_new_password: "Confirmar nova senha"
+      submit: "Alterar minha senha"
+
+  # Labels view
+  labels:
+    empty_label_tasks: "Nenhuma tarefa para esta etiqueta"
+    empty_label_subtitle: "Mantenha suas tarefas organizadas adicionando esta etiqueta a novas tarefas."
