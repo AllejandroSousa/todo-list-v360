@@ -135,6 +135,9 @@ pt-BR:
     name: "Nome"
     color: "Cor"
     favorite_section: "Favoritos"
+    help_title: "Ajuda com consultas de filtro"
+    name_placeholder: "ex. Tarefas de trabalho"
+    query_placeholder: "ex. hoje & p1"
 
   # Tasks & Detail Modal
   tasks:
@@ -146,6 +149,7 @@ pt-BR:
     project: "Projeto"
     no_labels: "Nenhuma etiqueta disponível"
     add_task: "Adicionar tarefa"
+    edit_task: "Editar tarefa"
     save: "Salvar"
     cancel: "Cancelar"
     shortcut_weekend: "Fim de semana"
@@ -165,8 +169,14 @@ pt-BR:
       delete_confirm: "Tem certeza que deseja excluir esta tarefa?"
       close: "Fechar"
       subtasks: "Subtarefas"
+      subtasks_count:
+        one: "1 subtarefa"
+        other: "%{count} subtarefas"
       completed_subtasks: "Subtarefas concluídas"
       comments: "Comentários"
+      comments_count:
+        one: "1 comentário"
+        other: "%{count} comentários"
       add_subtask: "Adicionar subtarefa"
       prev_task: "Tarefa anterior"
       next_task: "Próxima tarefa"
@@ -223,6 +233,9 @@ pt-BR:
       find_label: "Tarefas que contêm uma etiqueta específica (ex: @trabalho)"
       find_project: "Tarefas pertencentes a um projeto específico"
       find_search: "Qualquer texto que não corresponda ao acima buscará no título da tarefa"
+      query_label_example: "@nome_da_etiqueta"
+      query_project_example: "#nome_do_projeto"
+      query_search_example: "termo de busca"
       combining_queries: "Combinando Consultas"
       combining_desc: "Você pode combinar várias consultas usando os operadores & (E) e | (OU)."
       example1_desc: "Encontra tarefas que vencem hoje E têm prioridade 1."

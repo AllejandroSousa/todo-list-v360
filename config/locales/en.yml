@@ -135,6 +135,9 @@ en:
     name: "Name"
     color: "Color"
     favorite_section: "Favorites"
+    help_title: "Help with filter queries"
+    name_placeholder: "e.g. Work tasks"
+    query_placeholder: "e.g. today & p1"
 
   # Tasks & Detail Modal
   tasks:
@@ -146,6 +149,7 @@ en:
     project: "Project"
     no_labels: "No labels available"
     add_task: "Add task"
+    edit_task: "Edit task"
     save: "Save"
     cancel: "Cancel"
     shortcut_weekend: "Weekend"
@@ -165,8 +169,14 @@ en:
       delete_confirm: "Are you sure you want to delete this task?"
       close: "Close"
       subtasks: "Sub-tasks"
+      subtasks_count:
+        one: "1 sub-task"
+        other: "%{count} sub-tasks"
       completed_subtasks: "Completed sub-tasks"
       comments: "Comments"
+      comments_count:
+        one: "1 comment"
+        other: "%{count} comments"
       add_subtask: "Add sub-task"
       prev_task: "Previous task"
       next_task: "Next task"
@@ -223,6 +233,9 @@ en:
       find_label: "Tasks containing a specific label (e.g. @work)"
       find_project: "Tasks belonging to a specific project"
       find_search: "Any text not matching the above will search within the task's title"
+      query_label_example: "@labelname"
+      query_project_example: "#projectname"
+      query_search_example: "search term"
       combining_queries: "Combining Queries"
       combining_desc: "You can combine multiple queries using & (AND) and | (OR) operators."
       example1_desc: "Finds tasks that are both due today and have priority 1."

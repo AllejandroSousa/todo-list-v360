@@ -135,6 +135,9 @@ es:
     name: "Nombre"
     color: "Color"
     favorite_section: "Favoritos"
+    help_title: "Ayuda con consultas de filtro"
+    name_placeholder: "ej. Tareas de trabajo"
+    query_placeholder: "ej. hoy & p1"
 
   # Tasks & Detail Modal
   tasks:
@@ -146,6 +149,7 @@ es:
     project: "Proyecto"
     no_labels: "Ninguna etiqueta disponible"
     add_task: "Añadir tarea"
+    edit_task: "Editar tarea"
     save: "Guardar"
     cancel: "Cancelar"
     shortcut_weekend: "Fin de semana"
@@ -165,8 +169,14 @@ es:
       delete_confirm: "¿Está seguro de que desea eliminar esta tarea?"
       close: "Cerrar"
       subtasks: "Subtareas"
+      subtasks_count:
+        one: "1 subtarea"
+        other: "%{count} subtareas"
       completed_subtasks: "Subtareas completadas"
       comments: "Comentarios"
+      comments_count:
+        one: "1 comentario"
+        other: "%{count} comentarios"
       add_subtask: "Añadir subtarea"
       prev_task: "Tarea anterior"
       next_task: "Siguiente tarea"
@@ -223,6 +233,9 @@ es:
       find_label: "Tareas que contienen una etiqueta específica (ej. @trabajo)"
       find_project: "Tareas pertenecientes a un proyecto específico"
       find_search: "Cualquier texto que no coincida con lo anterior buscará en el título de la tarea"
+      query_label_example: "@etiqueta"
+      query_project_example: "#proyecto"
+      query_search_example: "término de búsqueda"
       combining_queries: "Combinación de Consultas"
       combining_desc: "Puede combinar múltiples consultas utilizando los operadores & (Y) y | (O)."
       example1_desc: "Encuentra tareas que vencen hoy Y tienen prioridad 1."

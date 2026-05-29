@@ -5,7 +5,7 @@
       <h2 class="text-xl font-bold <%= task.completed_at.present? ? 'text-gray-500 line-through' : 'text-gray-900' %> leading-snug p-1.5 -ml-1.5 rounded hover:bg-gray-100 transition-colors">
         <%= task.content %>
       </h2>
-      <div class="text-sm mt-1 p-1.5 -ml-1.5 rounded hover:bg-gray-100 transition-colors <%= task.description.present? ? 'text-gray-600 whitespace-pre-wrap' : 'text-gray-400' %>"><%= task.description.presence || "Description" %></div>
+      <div class="text-sm mt-1 p-1.5 -ml-1.5 rounded hover:bg-gray-100 transition-colors <%= task.description.present? ? 'text-gray-600 whitespace-pre-wrap' : 'text-gray-400' %>"><%= task.description.presence || t('tasks.placeholder_desc') %></div>
     </div>
 
     <!-- Edit Mode -->
@@ -22,13 +22,13 @@
               required: true %>
               
         <%= f.text_area :description, 
-              placeholder: "Description",
+              placeholder: t('tasks.placeholder_desc'),
               class: "w-full text-sm text-gray-600 p-1.5 border border-gray-300 rounded focus:ring-2 focus:ring-[#E34432] focus:border-transparent outline-none resize-y min-h-[80px]", 
               rows: 3 %>
         
         <div class="flex justify-end space-x-2 mt-2">
-          <button type="button" data-action="inline-edit#cancel" class="px-3 py-1.5 text-[13px] font-semibold text-gray-700 bg-gray-50 hover:bg-gray-100 rounded-md transition-colors border border-gray-200">Cancel</button>
-          <%= f.submit "Save", class: "px-3 py-1.5 text-[13px] font-semibold text-white bg-[#E34432] hover:bg-[#c53727] rounded-md cursor-pointer transition-colors disabled:opacity-50" %>
+          <button type="button" data-action="inline-edit#cancel" class="px-3 py-1.5 text-[13px] font-semibold text-gray-700 bg-gray-50 hover:bg-gray-100 rounded-md transition-colors border border-gray-200"><%= t('tasks.cancel') %></button>
+          <%= f.submit t('tasks.save'), class: "px-3 py-1.5 text-[13px] font-semibold text-white bg-[#E34432] hover:bg-[#c53727] rounded-md cursor-pointer transition-colors disabled:opacity-50" %>
         </div>
       <% end %>
     </div>
